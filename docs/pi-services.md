@@ -146,6 +146,7 @@ Availability and turnaround may vary — check with the Core when scoping a proj
 - Visium spatial transcriptomics
 - TIRTL-seq
 - Ribo-seq + RNA-seq
-- Kinnex long-read RNA-Seq
+- miRNA-Seq (exceRpt)
 - IsoLaser for isoform-level analysis of long-read RNA-Seq
 - VarRNA for RNA variant calling
+- HLA immunopeptidomics (FragPipe custom FASTA search)
