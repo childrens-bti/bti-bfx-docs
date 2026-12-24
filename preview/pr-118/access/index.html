@@ -1591,18 +1591,65 @@
 <h2 id="qumulo-l-drive">Qumulo (L Drive)</h2>
 <h3 id="requesting-access">Requesting access</h3>
 <p>Please create a new <code>Access Request</code> <a href="https://github.com/childrens-bti/internal-ticket-tracker/issues">issue</a> and obtain approval from Dr. Rokita.
-While on Children's National VPN, create an "Incident type" IS request in <a href="https://childrensnational.service-now.com/esc?id=ec_pro_dashboard">Service Now</a> and request access to <code>smb://cnmc.org/cri/Lab/CancerImmunology-BTI</code>.</p>
+While on Children's National VPN, create an "Incident type" IS request in <a href="https://childrensnational.service-now.com/esc?id=ec_pro_dashboard">Service Now</a> and request access to <code>smb://cnmc.org/cri/Lab/CancerImmunology-BTI</code>.
+Include the name of the share you need, since users are added to each share separately (see <a href="#mapping-the-l-drive">Mapping the L Drive</a>).</p>
 <h3 id="mapping-the-l-drive">Mapping the L Drive</h3>
-<p>To map the L drive on a MacBook:</p>
-<ul>
-<li>While on VPN, go to <code>Finder</code> → <code>Go</code> → <code>Connect to Server</code> and add the path: <code>smb://cnmc.org/cri/Lab/CancerImmunology-BTI</code>.</li>
-</ul>
+<p>Access is granted by share, so connect to the specific share you were added to:</p>
+<table>
+<thead>
+<tr>
+<th>Share</th>
+<th>Permissions for PIs and their labs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PI-Staging</code></td>
+<td>Read and write</td>
+</tr>
+<tr>
+<td>Your lab's share (e.g. <code>FonsecaLab</code>)</td>
+<td>Read only</td>
+</tr>
+</tbody>
+</table>
+<p>While on Children's National VPN, follow the steps for your computer. For a lab share, replace <code>FonsecaLab</code> with your lab's folder name.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Mac</label><label for="__tabbed_1_2">Windows</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<ol>
+<li>In Finder, go to <strong>Go</strong> → <strong>Connect to Server</strong>.</li>
+<li>
+<p>Enter the path for your share and click <strong>Connect</strong>:</p>
+<div class="highlight"><span class="filename">PI staging</span><pre><span></span><code>smb://cnmc.org/cri/Lab/CancerImmunology-BTI/PI-Staging
+</code></pre></div>
+<div class="highlight"><span class="filename">Lab share</span><pre><span></span><code>smb://cnmc.org/cri/Lab/CancerImmunology-BTI/FonsecaLab
+</code></pre></div>
+</li>
+</ol>
+</div>
+<div class="tabbed-block">
+<ol>
+<li>In File Explorer, right-click <strong>This PC</strong> and select <strong>Map network drive</strong>.</li>
+<li>
+<p>Choose a drive letter, enter the path for your share in the <strong>Folder</strong> box, and click <strong>Finish</strong>:</p>
+<div class="highlight"><span class="filename">PI staging</span><pre><span></span><code>\\cnmc.org\cri\Lab\CancerImmunology-BTI\PI-Staging
+</code></pre></div>
+<div class="highlight"><span class="filename">Lab share</span><pre><span></span><code>\\cnmc.org\cri\Lab\CancerImmunology-BTI\FonsecaLab
+</code></pre></div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<p>BTI Bioinformatics Core staff can connect to the whole folder at <code>smb://cnmc.org/cri/Lab/CancerImmunology-BTI</code>.</p>
 <h3 id="instructions-for-depositing-data-into-cancerimmunology-bti">Instructions for depositing data into <code>CancerImmunology-BTI</code></h3>
 <div class="admonition warning">
 <p class="admonition-title">Raw genomics data only</p>
 <p>Use this ONLY for raw genomics data which will need to be processed by the BTI Bioinformatics Core and file manifests for those raw data.
 Please, no word docs, ppts, etc.</p>
 </div>
+<p>PIs and their labs should add new data to <code>PI-Staging</code>, since lab shares are read only.</p>
 <ol>
 <li>Create one root folder per lab (eg: <code>FonsecaLab</code>)</li>
 <li>Within the root folder, create one folder per batch, named <code>YYYYMMDD-strategy</code> or <code>YYYYMMDD-project-identifier</code> (e.g. <code>20260115-wgs</code> or <code>SRR3016289</code>).</li>
