@@ -1395,12 +1395,12 @@
 <hr />
 <h2 id="setting-up-a-local-ssh-key-and-adding-to-github">Setting up a local SSH Key and adding to GitHub</h2>
 <p>On your local computer (or EC2 instance for the first time), run the following command to generate your public SSH key.</p>
-<div class="highlight"><pre><span></span><code>ssh-keygen
+<div class="highlight"><pre><span></span><code>ssh-keygen<span class="w"> </span>-t<span class="w"> </span>ed25519
 &lt;enter&gt;
 &lt;enter&gt;
 &lt;enter&gt;
 
-cat<span class="w"> </span>~/.ssh/id_rsa.pub
+cat<span class="w"> </span>~/.ssh/id_ed25519.pub
 </code></pre></div>
 <p>Add this new SSH key to your profile in GitHub by following <a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account">these instructions</a>.</p>
 <hr />
