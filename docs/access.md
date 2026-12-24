@@ -16,9 +16,14 @@ We operate two GitHub organizations, [the Rokita Lab](https://github.com/rokital
 
 ### Requesting access
 
-Please create a new `Access Request` [issue](https://github.com/childrens-bti/internal-ticket-tracker/issues) and obtain approval from Dr. Rokita.
-While on Children's National VPN, create an "Incident type" IS request in [Service Now](https://childrensnational.service-now.com/esc?id=ec_pro_dashboard) and request access to `smb://cnmc.org/cri/Lab/CancerImmunology-BTI`.
-Include the name of the share you need, since users are added to each share separately (see [Mapping the L Drive](#mapping-the-l-drive)).
+The BTI Bioinformatics Core manages access to the L Drive.
+Requests will go through the Access Request form on our [request page][request-form]{target="_blank" rel="noopener"}.
+
+!!! note "The Access Request form is not available yet"
+    Until it is, contact Bailey Farrow to request access.
+
+Include the name of each share you need, since users are added to each share separately (see [Mapping the L Drive](#mapping-the-l-drive)).
+Bailey will also ask for your [CITI training certificates](cnh-onboarding.md#citi-certifications) before adding you.
 
 ### Mapping the L Drive
 
