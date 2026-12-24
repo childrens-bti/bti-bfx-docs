@@ -121,3 +121,28 @@ The details of this step can differ by NIH institute or center, so follow your G
 For file and metadata requirements, see the [dbGaP submission guide](https://www.ncbi.nlm.nih.gov/gap/docs/submissionguide/){target="_blank" rel="noopener"}.
 
 Full NIH instructions: [How to Register and Submit a Study in dbGaP](https://grants.nih.gov/policy-and-compliance/policy-topics/sharing-policies/gds/register-submit-study-dbgap){target="_blank" rel="noopener"}
+
+---
+
+## Synapse
+
+[Synapse](https://www.synapse.org/){target="_blank" rel="noopener"} is Sage Bionetworks' platform for sharing research data, including data on the NF Data Portal.
+The Core works with the NF Open Science Initiative (NF-OSI) support team at Sage to transfer files from our AWS storage to Synapse.
+
+!!! warning "Uploaders need a certified Synapse account"
+    Everyone who uploads data must register for Synapse and pass a short certification quiz, which takes about 15 to 20 minutes.
+    See [Synapse User Account Types](https://docs.synapse.org/synapse-docs/synapse-user-account-types){target="_blank" rel="noopener"}.
+
+**What to share:** Raw data is the most valuable to other researchers. You can also share harmonized outputs as additional datasets. Per-sample files and matrices are both fine, so there is no need to reformat your data.
+
+1. **PI:** [Submits a request][request-form]{target="_blank" rel="noopener"} to the Core and emails the NF-OSI team at [nf-osi@sagebionetworks.org](mailto:nf-osi@sagebionetworks.org) to start the submission.
+2. **PI:** Completes the NF-OSI data sharing plan. List any data that must be shared under controlled access, and confirm that your IRB approval and consent forms allow sharing. See [How to Share Data](https://help.nf.synapse.org/nf-data-portal-documentation/contributing-data/how-to-share-data-an-overview){target="_blank" rel="noopener"}.
+3. **NF-OSI:** Sets up your Synapse project.
+4. **PI:** Gives the Core staff who will upload the data access to the project.
+5. **Core:** Works with the NF-OSI team to move the files from our AWS storage, using one of these options:
+    - **Bulk upload:** the Synapse Python client uploads a whole folder tree from one [manifest file](https://python-docs.synapse.org/en/stable/tutorials/python/upload_data_in_bulk/){target="_blank" rel="noopener"}. This works well for large numbers of files.
+    - **Linked bucket:** Synapse registers our S3 bucket as a [custom storage location](https://docs.synapse.org/synapse-docs/custom-storage-locations){target="_blank" rel="noopener"}, so the files are added to your project without being copied.
+6. **PI and Core:** Add the required metadata (annotations) to the files.
+7. **PI:** Reviews the project and approves its release.
+
+Full instructions: [How to Upload Data](https://help.nf.synapse.org/nf-data-portal-documentation/contributing-data/how-to-upload-data){target="_blank" rel="noopener"} and the [Data Contributor Checklist](https://help.nf.synapse.org/nf-data-portal-documentation/contributing-data/data-contributor-checklist){target="_blank" rel="noopener"}
