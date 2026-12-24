@@ -1407,6 +1407,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#synapse" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Synapse
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1538,6 +1549,30 @@ See <a href="https://grants.nih.gov/policy-and-compliance/policy-topics/sharing-
 </ol>
 <p>For file and metadata requirements, see the <a href="https://www.ncbi.nlm.nih.gov/gap/docs/submissionguide/" rel="noopener" target="_blank">dbGaP submission guide</a>.</p>
 <p>Full NIH instructions: <a href="https://grants.nih.gov/policy-and-compliance/policy-topics/sharing-policies/gds/register-submit-study-dbgap" rel="noopener" target="_blank">How to Register and Submit a Study in dbGaP</a></p>
+<hr />
+<h2 id="synapse">Synapse</h2>
+<p><a href="https://www.synapse.org/" rel="noopener" target="_blank">Synapse</a> is Sage Bionetworks' platform for sharing research data, including data on the NF Data Portal.
+The Core works with the NF Open Science Initiative (NF-OSI) support team at Sage to transfer files from our AWS storage to Synapse.</p>
+<div class="admonition warning">
+<p class="admonition-title">Uploaders need a certified Synapse account</p>
+<p>Everyone who uploads data must register for Synapse and pass a short certification quiz, which takes about 15 to 20 minutes.
+See <a href="https://docs.synapse.org/synapse-docs/synapse-user-account-types" rel="noopener" target="_blank">Synapse User Account Types</a>.</p>
+</div>
+<p><strong>What to share:</strong> Raw data is the most valuable to other researchers. You can also share harmonized outputs as additional datasets. Per-sample files and matrices are both fine, so there is no need to reformat your data.</p>
+<ol>
+<li><strong>PI:</strong> <a href="https://airtable.app/published/5524d079-3b48-43d3-8624-12eca80d1223" rel="noopener" target="_blank">Submits a request</a> to the Core and emails the NF-OSI team at <a href="mailto:nf-osi@sagebionetworks.org">nf-osi@sagebionetworks.org</a> to start the submission.</li>
+<li><strong>PI:</strong> Completes the NF-OSI data sharing plan. List any data that must be shared under controlled access, and confirm that your IRB approval and consent forms allow sharing. See <a href="https://help.nf.synapse.org/nf-data-portal-documentation/contributing-data/how-to-share-data-an-overview" rel="noopener" target="_blank">How to Share Data</a>.</li>
+<li><strong>NF-OSI:</strong> Sets up your Synapse project.</li>
+<li><strong>PI:</strong> Gives the Core staff who will upload the data access to the project.</li>
+<li><strong>Core:</strong> Works with the NF-OSI team to move the files from our AWS storage, using one of these options:<ul>
+<li><strong>Bulk upload:</strong> the Synapse Python client uploads a whole folder tree from one <a href="https://python-docs.synapse.org/en/stable/tutorials/python/upload_data_in_bulk/" rel="noopener" target="_blank">manifest file</a>. This works well for large numbers of files.</li>
+<li><strong>Linked bucket:</strong> Synapse registers our S3 bucket as a <a href="https://docs.synapse.org/synapse-docs/custom-storage-locations" rel="noopener" target="_blank">custom storage location</a>, so the files are added to your project without being copied.</li>
+</ul>
+</li>
+<li><strong>PI and Core:</strong> Add the required metadata (annotations) to the files.</li>
+<li><strong>PI:</strong> Reviews the project and approves its release.</li>
+</ol>
+<p>Full instructions: <a href="https://help.nf.synapse.org/nf-data-portal-documentation/contributing-data/how-to-upload-data" rel="noopener" target="_blank">How to Upload Data</a> and the <a href="https://help.nf.synapse.org/nf-data-portal-documentation/contributing-data/data-contributor-checklist" rel="noopener" target="_blank">Data Contributor Checklist</a></p>
 
 
 
@@ -1560,7 +1595,7 @@ See <a href="https://grants.nih.gov/policy-and-compliance/policy-topics/sharing-
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 24, 2026 19:11:45 UTC">December 24, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 24, 2026 19:21:11 UTC">December 24, 2026</span>
   </span>
 
     
