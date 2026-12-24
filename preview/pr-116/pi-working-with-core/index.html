@@ -1460,8 +1460,13 @@ We use it to check that your files arrived intact and to link each file to the r
 <ol>
 <li><strong>Download the template</strong> for your data type from the table below. If you have more than one data type, fill out one manifest for each.</li>
 <li><strong>Fill in the <code>Manifest Template</code> tab</strong>, with one row per file. The <code>Data Dictionary</code> tab explains each column, whether it is required, and which values are allowed.</li>
-<li><strong>Leave the Core's columns blank.</strong> These are marked <code>True</code> under <code>BTI Derived</code> in the <code>Data Dictionary</code> tab, and include <code>participant_id</code>, <code>event_id</code>, and <code>aliquot_id</code>. Put your own sample names in the <code>external_</code> columns.</li>
-<li><strong>Send us the manifest with your data.</strong> If you are using the L Drive, save it alongside the raw data (see <a href="../access/#instructions-for-depositing-data-into-cancerimmunology-bti">depositing data</a>).</li>
+<li>
+<p><strong>Leave the Core's columns blank</strong>, even if they are marked as required. The Core fills in every column marked <code>True</code> under <code>BTI Derived</code> in the <code>Data Dictionary</code> tab, including <code>participant_id</code>, <code>event_id</code>, and <code>aliquot_id</code>. Do not make up your own IDs for these columns; put your sample names in the <code>external_</code> columns.</p>
+<p><strong>Exception for models:</strong> for samples from models, such as cell lines, xenografts, and organoids, fill in <code>parental_model_id</code> and <code>model_id</code>, and enter the <code>parental_model_id</code> value in <code>participant_id</code> too.</p>
+</li>
+<li>
+<p><strong>Send us the manifest with your data.</strong> If you are using the L Drive, save it alongside the raw data (see <a href="../access/#instructions-for-depositing-data-into-cancerimmunology-bti">depositing data</a>).</p>
+</li>
 </ol>
 <table>
 <thead>
