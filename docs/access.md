@@ -117,6 +117,14 @@ Once access is granted, you should be able to access our account using Children'
 
 ---
 
+## Databricks
+
+To request a Databricks team, fill out the [DPE Intake Form](https://forms.monday.com/forms/613614f4d801e910ee88ccc0fc5172fd?r=use1){target="_blank" rel="noopener"}.
+
+To use Claude through Databricks, see [Using Claude Through Databricks](coding-agents.md#using-claude-through-databricks).
+
+---
+
 ## CAVATICA
 
 If you do not already have an account, you can generate one using your eCommons ID [here](https://cavatica.sbgenomics.com/). 

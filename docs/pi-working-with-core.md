@@ -24,6 +24,31 @@ Early involvement allows the Core to contribute meaningfully to study design, wh
     - Anticipated timeline and any hard deadlines (e.g. grant submissions, conference abstracts).
     - Funding source for the analysis.
 
+## File Manifests
+
+A file manifest is a spreadsheet that lists each data file you are sending us and describes the sample it came from.
+We use it to check that your files arrived intact and to link each file to the right sample.
+
+1. **Download the template** for your data type from the table below. If you have more than one data type, fill out one manifest for each.
+2. **Fill in the `Manifest Template` tab**, with one row per file. The `Data Dictionary` tab explains each column, whether it is required, and which values are allowed.
+3. **Leave the Core's columns blank.** These are marked `True` under `BTI Derived` in the `Data Dictionary` tab, and include `participant_id`, `event_id`, and `aliquot_id`. Put your own sample names in the `external_` columns.
+4. **Send us the manifest with your data.** If you are using the L Drive, save it alongside the raw data (see [depositing data](access.md#instructions-for-depositing-data-into-cancerimmunology-bti)).
+
+| Data type | Template | Column details |
+|---|---|---|
+| WGS, WXS, or targeted panel | [Excel](https://github.com/childrens-bti/manifest-template/raw/main/excel_templates/wgs_wxs_panel_manifest_template.xlsx) | [Field guide](https://github.com/childrens-bti/manifest-template/blob/main/docs/wgs_wxs_panel_manifest_template.md) |
+| RNA-seq or miRNA-seq | [Excel](https://github.com/childrens-bti/manifest-template/raw/main/excel_templates/rnaseq_mirnaseq_manifest_template.xlsx) | [Field guide](https://github.com/childrens-bti/manifest-template/blob/main/docs/rnaseq_mirnaseq_manifest_template.md) |
+| TIRTL-seq | [Excel](https://github.com/childrens-bti/manifest-template/raw/main/excel_templates/tirtl_manifest_template.xlsx) | [Field guide](https://github.com/childrens-bti/manifest-template/blob/main/docs/tirtl_manifest_template.md) |
+| Single cell: 10x Flex | [Excel](https://github.com/childrens-bti/manifest-template/raw/main/excel_templates/single_cell_flex_manifest_template.xlsx) | [Field guide](https://github.com/childrens-bti/manifest-template/blob/main/docs/single_cell_flex_manifest_template.md) |
+| Single cell: CITE-seq, BCR, or TCR | [Excel](https://github.com/childrens-bti/manifest-template/raw/main/excel_templates/single_cell_citeseq_bcrtcr_manifest_template.xlsx) | [Field guide](https://github.com/childrens-bti/manifest-template/blob/main/docs/single_cell_citeseq_bcrtcr_manifest_template.md) |
+| Spatial | [Excel](https://github.com/childrens-bti/manifest-template/raw/main/excel_templates/single_cell_spatial_manifest_template.xlsx) | [Field guide](https://github.com/childrens-bti/manifest-template/blob/main/docs/single_cell_spatial_manifest_template.md) |
+| Methylation | [Excel](https://github.com/childrens-bti/manifest-template/raw/main/excel_templates/methylation_manifest_template.xlsx) | [Field guide](https://github.com/childrens-bti/manifest-template/blob/main/docs/methylation_manifest_template.md) |
+| Proteomics | [Excel](https://github.com/childrens-bti/manifest-template/raw/main/excel_templates/proteomics_manifest_template.xlsx) | [Field guide](https://github.com/childrens-bti/manifest-template/blob/main/docs/proteomics_manifest_template.md) |
+| Immunopeptidomics | [Excel](https://github.com/childrens-bti/manifest-template/raw/main/excel_templates/immunopeptidomics_manifest_template.xlsx) | [Field guide](https://github.com/childrens-bti/manifest-template/blob/main/docs/immunopeptidomics_manifest_template.md) |
+
+CSV versions and the full validation rules are in the [manifest-template repository](https://github.com/childrens-bti/manifest-template).
+If your data type isn't listed or you're not sure how to fill in a column, ask the Core before sending your files.
+
 ## Prioritization and Scheduling
 
 The Core plans work in two-week sprints.

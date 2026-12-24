@@ -6,6 +6,8 @@ icon: simple/github
 
 For general information on using GitHub, [see here](https://git-scm.com/doc).
 
+New to Git, GitHub, or Docker? Start with our [GitHub & Reproducible Research Practices Workshop](https://rokitalab.github.io/github-workshop/), which includes setup instructions and training materials.
+
 ---
 
 ## Setting up a local SSH Key and adding to GitHub
