@@ -36,14 +36,24 @@
 }
 
 /*
-  Zensical's "modern" theme.variant decouples .md-header from
-  --md-primary-fg-color (it goes neutral by default), unlike classic
-  Material where the header reads that variable directly. Re-pin it so
-  the header stays branded under either variant.
+  Header and home page banner share one soft surface color per mode, so
+  light mode stays light and dark mode stays dark, with no heavy slate
+  blocks against a white page. Brand color comes from the logos, text,
+  and section stripes instead.
 */
+:root {
+  --brand-surface: #eef2f7;
+  --brand-on-surface: #2e3c4a;
+}
+
+[data-md-color-scheme="slate"] {
+  --brand-surface: #1a2533;
+  --brand-on-surface: #f2f3f5;
+}
+
 .md-header {
-  background: linear-gradient(90deg, var(--md-primary-fg-color--dark) 0%, var(--md-primary-fg-color) 50%, var(--md-primary-fg-color--light) 100%);
-  color: var(--md-primary-bg-color);
+  background: var(--brand-surface);
+  color: var(--brand-on-surface);
 }
 
 /*
@@ -166,32 +176,20 @@
 }
 
 /*
-  Home page cards: each link already leads with an arrow icon, so the
-  default list bullet doubles up the marker. Drop the bullet and indent.
-*/
-.md-typeset .grid.cards li ul {
-  list-style: none;
-  margin-left: 0;
-}
-
-.md-typeset .grid.cards li ul li {
-  margin-left: 0;
-}
-
-/*
-  Audience path colors, shared by the home page cards, the sidebar
-  section stripes, and the "Coming soon" pill. PIs get the brand accent
-  orange so the path we most want found stands out; staff get the
-  brand slate. Slate nearly vanishes on the dark background, so dark
-  mode uses the lighter slate from the header gradient instead.
+  Audience path colors, shared by the home page directory, the sidebar
+  section stripes, and the "Coming soon" pill. They follow the Core
+  logo: its top row of tiles is warm (PIs) and its bottom row is cool
+  (staff). Dark mode uses a lighter blue so it stays readable.
 */
 :root {
   --path-pi: #e67200;
-  --path-staff: #415569;
+  --path-staff: #0077cd;
+  --path-muted: #5a6672;
 }
 
 [data-md-color-scheme="slate"] {
-  --path-staff: #84919e;
+  --path-staff: #4ba3e3;
+  --path-muted: #a3afbb;
 }
 
 /*
@@ -211,51 +209,343 @@
 }
 
 /*
-  Home page path cards: a thin top stripe in the path color so each
-  audience path reads as its own lane. Order matches docs/index.md:
-  PIs first, staff second.
+  Sidebar. Each section heading starts with a tile in its audience color
+  (see above), and its pages hang off a thin line below the tile. The
+  current page is marked by a thicker piece of that line. The PI section
+  is matched by the pi- prefix of its page names rather than its position, so reordering the nav does not change its color.
+  Desktop only: small screens use the theme's own slide-out menu.
 */
-.md-typeset .grid.cards.home-paths > ul > li {
-  border-top: 0.25rem solid var(--path-color);
+.md-nav--primary > .md-nav__list > .md-nav__item--section {
+  --section-color: var(--path-staff);
 }
 
-.md-typeset .grid.cards.home-paths > ul > li:nth-child(1) {
-  --path-color: var(--path-pi);
-}
-
-.md-typeset .grid.cards.home-paths > ul > li:nth-child(2) {
-  --path-color: var(--path-staff);
-}
-
-/*
-  Sidebar section headings (Onboarding, Compute, ...) get a thin top
-  stripe matching the home page path cards: staff sections use the
-  staff color, and "For Principal Investigators" uses the PI color.
-  The PI section is matched by the page it contains (Working with the
-  Core) rather than its position, so reordering the nav does not move
-  the stripe to another section.
-*/
-.md-nav--primary > .md-nav__list > .md-nav__item--section > .md-nav__link {
-  border-top: 0.15rem solid var(--section-color, var(--path-staff));
-  padding-top: 0.5rem;
-}
-
-.md-nav--primary > .md-nav__list > .md-nav__item--section:has(a[href*="pi-working-with-core"]) {
+.md-nav--primary > .md-nav__list > .md-nav__item--section:has(a[href^="pi-"], a[href*="/pi-"]) {
   --section-color: var(--path-pi);
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-nav--primary > .md-nav__list > .md-nav__item--section {
+    margin: 1.4rem 0 0 1rem;
+  }
+
+  .md-nav--primary > .md-nav__list > .md-nav__item--section > .md-nav__link {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0 0 0.35rem;
+    padding: 0;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .md-nav--primary > .md-nav__list > .md-nav__item--section > .md-nav__link::before {
+    content: "";
+    flex: none;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 0.1rem;
+    background-color: var(--section-color);
+  }
+
+  .md-nav--primary > .md-nav__list > .md-nav__item--section > .md-nav > .md-nav__list {
+    margin-left: 0.25rem;
+    padding: 0;
+    border-left: 0.05rem solid var(--md-default-fg-color--lightest);
+  }
+
+  .md-nav--primary > .md-nav__list > .md-nav__item--section > .md-nav > .md-nav__list > .md-nav__item {
+    padding: 0;
+  }
+
+  .md-nav--primary > .md-nav__list > .md-nav__item--section > .md-nav > .md-nav__list > .md-nav__item > .md-nav__link {
+    margin: 0 0 0 -0.05rem;
+    padding: 0.3rem 0.4rem 0.3rem 0.85rem;
+    border-left: 0.15rem solid transparent;
+    border-radius: 0;
+    background: none;
+    color: var(--path-muted);
+  }
+
+  .md-nav--primary > .md-nav__list > .md-nav__item--section > .md-nav > .md-nav__list > .md-nav__item > a.md-nav__link:is(:hover, :focus-visible) {
+    border-left-color: var(--section-color);
+    color: var(--brand-on-surface);
+  }
+
+  .md-nav--primary > .md-nav__list > .md-nav__item--section > .md-nav > .md-nav__list > .md-nav__item--active > .md-nav__link {
+    border-left-color: var(--section-color);
+    font-weight: 700;
+    color: var(--brand-on-surface);
+  }
+
+  /* Page icons repeat on every row and compete with the tiles. */
+  .md-nav--primary > .md-nav__list > .md-nav__item--section > .md-nav > .md-nav__list > .md-nav__item > .md-nav__link > svg {
+    display: none;
+  }
 }
 
 /*
   In dark mode the sidebar section headings, the sidebar Home link, and
-  the home page card titles render the same mid-gray as the text around
+  the home page path titles render the same mid-gray as the text around
   them, so they do not read as headings. Make them near-white (and the
   Home icon fully opaque, overriding the dimmed nav icons above).
 */
 [data-md-color-scheme="slate"] .md-nav--primary > .md-nav__list > .md-nav__item--section > .md-nav__link,
 [data-md-color-scheme="slate"] .md-nav--primary > .md-nav__list > .md-nav__item:first-child > .md-nav__link,
-[data-md-color-scheme="slate"] .md-typeset .grid.cards.home-paths > ul > li > p:first-child {
+[data-md-color-scheme="slate"] .md-typeset .path__title {
   color: #f2f3f5;
 }
 
 [data-md-color-scheme="slate"] .md-nav--primary > .md-nav__list > .md-nav__item:first-child > .md-nav__link svg {
+  opacity: 1;
+}
+
+/*
+  Dark mode uses the same navy background and card surface as the
+  Core's request forms page, so moving between the two feels like one
+  site.
+*/
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: #0f1923;
+  --md-code-bg-color: #1a2533;
+}
+
+/*
+  Rokita Lab and Core marks (header, mobile drawer, home page). Both
+  images have transparent backgrounds. The image rule near the top of
+  this file adds a frame to screenshots; logos opt out of it.
+*/
+.brand-marks {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.md-logo .brand-mark,
+.md-typeset .brand-mark {
+  display: block;
+  width: auto;
+  height: 1.3rem;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.md-logo .brand-mark--core {
+  height: 1rem;
+}
+
+/* The lab logo has separate files for light and dark backgrounds. */
+[data-md-color-scheme="default"] .brand-mark.brand-on-dark,
+[data-md-color-scheme="slate"] .brand-mark.brand-on-light {
+  display: none;
+}
+
+/*
+  Home page opening: both marks with their names directly on the page,
+  with no box around them.
+*/
+.md-typeset .home-hero {
+  margin-bottom: 1.25rem;
+  color: var(--brand-on-surface);
+}
+
+.md-typeset .home-hero__brands {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
+}
+
+.md-typeset .home-hero__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--brand-on-surface);
+  text-decoration: none;
+}
+
+
+.md-typeset .home-hero__brand:is(:hover, :focus-visible) .home-hero__name {
+  text-decoration: underline;
+}
+
+/*
+  "Rokita Lab" is part of the logo image, so text-decoration cannot
+  underline it. Draw a matching line instead; the percentages are where
+  the words start, end, and sit within rokita-lab-horizontal.svg.
+*/
+.md-typeset .home-hero__wordmark {
+  position: relative;
+}
+
+.md-typeset .home-hero__wordmark::after {
+  content: "";
+  position: absolute;
+  top: 72%;
+  right: 1.4%;
+  left: 33.2%;
+  height: 0.09rem;
+  background-color: currentcolor;
+  opacity: 0;
+}
+
+.md-typeset .home-hero__brand:is(:hover, :focus-visible) .home-hero__wordmark::after {
+  opacity: 1;
+}
+
+.md-typeset .home-hero .brand-mark--lab {
+  height: 2.6rem;
+}
+
+.md-typeset .home-hero .brand-mark--core {
+  height: 2rem;
+}
+
+/*
+  Letter spacing follows the Core's logo file. The name is medium rather
+  than the file's light weight, to balance the lab wordmark beside it.
+*/
+.md-typeset .home-hero__name {
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+}
+
+.md-typeset .home-hero__name small {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.11em;
+  opacity: 0.85;
+}
+
+.md-typeset .home-hero h1 {
+  margin: 2rem 0 0;
+  font-size: 2.2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--brand-on-surface);
+}
+
+/*
+  Home page directory: two open columns, one per audience, instead of
+  cards. Each column starts with its row of tiles from the Core logo.
+  Every entry is a full-width link; its tile grows into a bar on hover
+  or keyboard focus.
+*/
+.md-typeset .paths {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 2.5rem 3rem;
+  margin: 2.5rem 0;
+}
+
+.md-typeset .path--pi {
+  --path-color: var(--path-pi);
+  --path-tiles: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 28'%3E%3Crect x='0' width='28' height='28' rx='4' fill='%23ffb500'/%3E%3Crect x='36' width='28' height='28' rx='4' fill='%23e67200'/%3E%3Crect x='72' width='28' height='28' rx='4' fill='%23784d96'/%3E%3C/svg%3E");
+}
+
+.md-typeset .path--staff {
+  --path-color: var(--path-staff);
+  --path-tiles: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 28'%3E%3Crect x='0' width='28' height='28' rx='4' fill='%230077cd'/%3E%3Crect x='36' width='28' height='28' rx='4' fill='%23008fad'/%3E%3Crect x='72' width='28' height='28' rx='4' fill='%23008778'/%3E%3C/svg%3E");
+}
+
+.md-typeset .path::before {
+  content: "";
+  display: block;
+  width: 3.6rem;
+  aspect-ratio: 100 / 28;
+  background: var(--path-tiles) no-repeat;
+}
+
+.md-typeset .path__title {
+  margin: 0.9rem 0 0.4rem;
+  font-size: 1.25rem;
+}
+
+.md-typeset .path > p {
+  margin: 0 0 1rem;
+  color: var(--path-muted);
+}
+
+.md-typeset .path ul {
+  margin: 0;
+  list-style: none;
+}
+
+.md-typeset .path ul li {
+  margin: 0;
+  border-top: 0.05rem solid var(--md-default-fg-color--lightest);
+}
+
+.md-typeset .path li a {
+  position: relative;
+  display: block;
+  padding: 0.65rem 0 0.65rem 1.4rem;
+  color: var(--md-default-fg-color);
+  text-decoration: none;
+  transition: padding-left 150ms ease;
+}
+
+.md-typeset .path li a::before {
+  content: "";
+  position: absolute;
+  top: 0.95rem;
+  left: 0;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 0.1rem;
+  background-color: var(--path-color);
+  transition: top 150ms ease, width 150ms ease, height 150ms ease;
+}
+
+.md-typeset .path li a:is(:hover, :focus-visible) {
+  padding-left: 1.7rem;
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset .path li a:is(:hover, :focus-visible)::before {
+  top: 0.55rem;
+  width: 0.25rem;
+  height: calc(100% - 1.1rem);
+}
+
+.md-typeset .path li strong {
+  display: block;
+  font-weight: 600;
+}
+
+.md-typeset .path li span {
+  font-size: 0.7rem;
+  color: var(--path-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset .path li a,
+  .md-typeset .path li a::before {
+    transition: none;
+  }
+}
+
+/*
+  The home page already shows both logos in full, so hide the small ones
+  in its header and line the site name up with the sidebar.
+*/
+body:has(.home-hero) .md-header .md-logo {
+  display: none;
+}
+
+@media screen and (min-width: 76.25em) {
+  body:has(.home-hero) .md-header__title {
+    margin-left: 0.5rem;
+  }
+}
+
+/* GitHub repository link in the header: accent orange on hover. */
+.md-header .md-source {
+  transition: color 125ms ease;
+}
+
+.md-header .md-source:is(:hover, :focus-visible) {
+  color: var(--md-accent-fg-color);
   opacity: 1;
 }
