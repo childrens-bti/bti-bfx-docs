@@ -31,7 +31,10 @@ We use it to check that your files arrived intact and to link each file to the r
 
 1. **Download the template** for your data type from the table below. If you have more than one data type, fill out one manifest for each.
 2. **Fill in the `Manifest Template` tab**, with one row per file. The `Data Dictionary` tab explains each column, whether it is required, and which values are allowed.
-3. **Leave the Core's columns blank.** These are marked `True` under `BTI Derived` in the `Data Dictionary` tab, and include `participant_id`, `event_id`, and `aliquot_id`. Put your own sample names in the `external_` columns.
+3. **Leave the Core's columns blank**, even if they are marked as required. The Core fills in every column marked `True` under `BTI Derived` in the `Data Dictionary` tab, including `participant_id`, `event_id`, and `aliquot_id`. Do not make up your own IDs for these columns; put your sample names in the `external_` columns.
+
+    **Exception for models:** for samples from models, such as cell lines, xenografts, and organoids, fill in `parental_model_id` and `model_id`, and enter the `parental_model_id` value in `participant_id` too.
+
 4. **Send us the manifest with your data.** If you are using the L Drive, save it alongside the raw data (see [depositing data](access.md#instructions-for-depositing-data-into-cancerimmunology-bti)).
 
 | Data type | Template | Column details |

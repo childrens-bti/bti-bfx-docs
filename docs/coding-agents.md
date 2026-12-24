@@ -18,7 +18,7 @@ We have access to four AI tools, and they have different rules about which data 
 | Sign in with | Children's National SSO login | Children's National SSO login to Databricks | Children's National SSO login | Children's National email address only |
 | Protected health information (PHI) | Yes | Yes | Yes | **No** |
 | Germline variant data | Yes | Yes | Yes | Only pathogenic/likely pathogenic (P/LP) variants that we would release with a manuscript |
-| Raw data files (e.g., FASTQ, BAM/CRAM, germline VCF) | Do not upload; use Codex to write code that runs on the files in AWS, the HPC, or CAVATICA | Do not upload; use Claude to write code that runs on the files in AWS, the HPC, or CAVATICA | **No**; do not upload. Raw files stay in AWS, the HPC, or CAVATICA | **No** (except creating MD5 checksums); have Claude write code that you run yourself |
+| Raw data files (e.g., FASTQ, BAM/CRAM, germline VCF) | Do not upload; use Codex to write code that runs on the files in AWS, the HPC, or CAVATICA | **No** (except creating MD5 checksums); have Claude write code that you run yourself in AWS, the HPC, or CAVATICA | **No**; do not upload. Raw files stay in AWS, the HPC, or CAVATICA | **No** (except creating MD5 checksums); have Claude write code that you run yourself |
 | Code, de-identified summary data, documentation | Yes | Yes | Yes | Yes |
 
 </div>
@@ -34,8 +34,16 @@ We have access to four AI tools, and they have different rules about which data 
     See [Using Claude Through Databricks](#using-claude-through-databricks) for how to connect correctly.
 
 !!! warning "When in doubt, use Codex or Claude through Databricks"
-    The Rokita Lab Claude Team is not approved for PHI, full germline variant data, or raw files.
-    If your work touches any of these, use Claude through Databricks or Children's National Codex, which the Children's National AI/ML team maintains for this purpose. See [Using Claude Through Databricks](#using-claude-through-databricks), [Running Codex Locally](#running-codex-locally) or [Running Codex CLI on an Ubuntu EC2 Instance](#running-codex-cli-on-an-ubuntu-ec2-instance) for setup.
+    The Rokita Lab Claude Team is not approved for PHI or full germline variant data.
+    If your work touches either of these, use Claude through Databricks or Children's National Codex, which the Children's National AI/ML team maintains for this purpose. See [Using Claude Through Databricks](#using-claude-through-databricks), [Running Codex Locally](#running-codex-locally) or [Running Codex CLI on an Ubuntu EC2 Instance](#running-codex-cli-on-an-ubuntu-ec2-instance) for setup.
+
+!!! danger "Do not let Claude read raw data files"
+    This applies to Claude through Databricks **and** the Rokita Lab Claude Team.
+    Claude must not open, read, or process raw data files, such as CRAM, BAM, FASTQ, or germline VCF files, even if you never upload them.
+    When Claude Code runs on an EC2 instance or the HPC, it can open files there directly, so do not ask it to work on them.
+    The only exception is creating MD5 checksums (`md5sum`).
+    Somatic VCF files are OK, since we release them openly.
+    Instead, ask Claude to write the code, and then run that code yourself outside of Claude.
 
 !!! note "Raw data stays in secure environments"
     Raw data files should only be stored and processed in our secure environments: [AWS](aws.md) (a HIPAA-compliant environment), the [HPC](access.md#high-performance-cluster-hpc), or [CAVATICA](cavatica.md).
@@ -55,14 +63,7 @@ The steps below cover installation; see the [Claude Code documentation](https://
 
 - Sign in with your Children's National email address. Do not use a personal Claude account.
 - You must be added to the lab's Claude Team access group before you can sign in. Contact Jo Lynne Rokita to request access.
-- Follow the data rules in [What Data Can Go Into AI Tools](#what-data-can-go-into-ai-tools).
-
-!!! danger "Do not let Claude work on raw data files"
-    Claude must not read or process raw data files, such as CRAM, BAM, FASTQ, or germline VCF files.
-    Somatic VCF files are OK, since we release them openly.
-    The only exception is creating MD5 checksums (`md5sum`).
-    This also applies when Claude Code runs on an EC2 instance or the HPC, where it can open files directly.
-    Instead, ask Claude to write the code, and then run that code yourself outside of Claude.
+- Follow the data rules in [What Data Can Go Into AI Tools](#what-data-can-go-into-ai-tools). Do not let Claude read raw data files, including on an EC2 instance or the HPC.
 
 ### Installing Claude Code (Local or EC2)
 
@@ -107,7 +108,8 @@ If you use VS Code Remote-SSH to work on an EC2 instance, install the extension 
 You can also run Claude Code and Claude Desktop through our Databricks workspace.
 You sign in with your Children's National account, so you don't need an API key.
 
-This is the institutional version of Claude, and it follows the same data rules as Children's National Codex: PHI and germline variant data are allowed, but raw data files are not (see [What Data Can Go Into AI Tools](#what-data-can-go-into-ai-tools)).
+This is the institutional version of Claude, and it follows the same data rules as Children's National Codex: PHI and germline variant data are allowed, but raw data files are not.
+This includes raw files that Claude Code could open directly on an EC2 instance or the HPC (see [What Data Can Go Into AI Tools](#what-data-can-go-into-ai-tools)).
 
 !!! danger "Check your connection before entering PHI"
     Only Claude connected through our Databricks workspace is HIPAA-compliant.

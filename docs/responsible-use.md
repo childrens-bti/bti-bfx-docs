@@ -41,7 +41,8 @@ Using AI for bioinformatics (e.g. chatbots, GitHub Copilot) can drastically stre
 However, it is very important to consider the information and data we enter into a chatbot or AI assistant.
 
 !!! danger "Do not"
-    - Paste any identifiable patient data into any tool other than Children's National Codex, Children's National Claude through Databricks, and Children's National Microsoft Copilot, whether in the form of files or free text. You must be logged into each of these with your Children's National SSO login.
+    - Paste any identifiable patient data into any tool other than Children's National Codex, Children's National Claude through Databricks, and Children's National Microsoft Copilot, whether in the form of files or free text. You must be logged into Codex and Copilot with your Children's National SSO login.
+    - Paste any identifiable patient data into Claude unless it is connected through our Databricks workspace. Signing in to Claude with your Children's National email address is not enough: the Rokita Lab Claude Team is **not** HIPAA-compliant. See [how to check your connection](coding-agents.md#using-claude-through-databricks).
     - Utilize unapproved AI software in conjunction with GitHub or your text editor, so that private repositories are not exposed.
 
 Approved AI tools include Children's National Codex, Children's National Claude through Databricks, Children's National Microsoft Copilot, and Claude Code (through the Rokita Lab Claude Team, signed in with your Children's National email address).
