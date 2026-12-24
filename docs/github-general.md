@@ -15,12 +15,12 @@ New to Git, GitHub, or Docker? Start with our [GitHub & Reproducible Research Pr
 On your local computer (or EC2 instance for the first time), run the following command to generate your public SSH key.
 
 ```bash
-ssh-keygen
+ssh-keygen -t ed25519
 <enter>
 <enter>
 <enter>
 
-cat ~/.ssh/id_rsa.pub
+cat ~/.ssh/id_ed25519.pub
 ```
 
 Add this new SSH key to your profile in GitHub by following [these instructions](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account).
