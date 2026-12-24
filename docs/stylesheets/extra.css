@@ -276,11 +276,6 @@
     font-weight: 700;
     color: var(--brand-on-surface);
   }
-
-  /* Page icons repeat on every row and compete with the tiles. */
-  .md-nav--primary > .md-nav__list > .md-nav__item--section > .md-nav > .md-nav__list > .md-nav__item > .md-nav__link > svg {
-    display: none;
-  }
 }
 
 /*
