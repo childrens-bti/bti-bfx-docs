@@ -15,13 +15,18 @@ We have access to four AI tools, and they have different rules about which data 
 | | Children's National Codex | Children's National Claude through Databricks | Children's National Microsoft Copilot | Rokita Lab Claude Team |
 |---|---|---|---|---|
 | HIPAA-compliant | Yes, **only** with Children's National SSO login | Yes, **only** when connected through our Databricks workspace | Yes, **only** with Children's National SSO login | **No** |
-| Sign in with | Children's National SSO login | Children's National SSO login to Databricks | Children's National SSO login | Children's National email address only |
+| Sign in with | Children's National SSO login | Children's National SSO login to Databricks | Children's National SSO login | Children's National email address with a personal password (**not** SSO) |
 | Protected health information (PHI) | Yes | Yes | Yes | **No** |
 | Germline variant data | Yes | Yes | Yes | Only pathogenic/likely pathogenic (P/LP) variants that we would release with a manuscript |
 | Raw data files (e.g., FASTQ, BAM/CRAM, germline VCF) | Do not upload; use Codex to write code that runs on the files in AWS, the HPC, or CAVATICA | **No** (except creating MD5 checksums); have Claude write code that you run yourself in AWS, the HPC, or CAVATICA | **No**; do not upload. Raw files stay in AWS, the HPC, or CAVATICA | **No** (except creating MD5 checksums); have Claude write code that you run yourself |
 | Code, de-identified summary data, documentation | Yes | Yes | Yes | Yes |
 
 </div>
+
+!!! info "What counts as SSO?"
+    **Single sign-on (SSO)** means you sign in with your Children's National credentials: the username and password you use for your other Children's National accounts.
+    Signing in with your Children's National **email address** and a personal password you created for that tool is **not** SSO.
+    Codex, Copilot, and Claude through Databricks use SSO. The Rokita Lab Claude Team does not.
 
 !!! danger "Codex and Copilot are only HIPAA-compliant when you sign in with your Children's National SSO login"
     The "Yes" answers in the Codex and Copilot columns apply **only** when you sign in with your Children's National single sign-on (SSO) account.
@@ -61,7 +66,7 @@ We have access to four AI tools, and they have different rules about which data 
 The Rokita Lab Claude Team includes Claude Code, which can be run from the terminal or through the VS Code extension.
 The steps below cover installation; see the [Claude Code documentation](https://code.claude.com/docs/en/overview) for everything else.
 
-- Sign in with your Children's National email address. Do not use a personal Claude account.
+- Sign in with your Children's National email address. This is not SSO, so this account is **not** HIPAA-compliant. Do not use a personal Claude account.
 - You must be added to the lab's Claude Team access group before you can sign in. Contact Jo Lynne Rokita to request access.
 - Follow the data rules in [What Data Can Go Into AI Tools](#what-data-can-go-into-ai-tools). Do not let Claude read raw data files, including on an EC2 instance or the HPC.
 
@@ -106,7 +111,7 @@ If you use VS Code Remote-SSH to work on an EC2 instance, install the extension 
 ## Using Claude Through Databricks
 
 You can also run Claude Code and Claude Desktop through our Databricks workspace.
-You sign in with your Children's National account, so you don't need an API key.
+You sign in to Databricks with your Children's National SSO login, so you don't need an API key.
 
 This is the institutional version of Claude, and it follows the same data rules as Children's National Codex: PHI and germline variant data are allowed, but raw data files are not.
 This includes raw files that Claude Code could open directly on an EC2 instance or the HPC (see [What Data Can Go Into AI Tools](#what-data-can-go-into-ai-tools)).
@@ -209,7 +214,7 @@ Once you have a license, open Copilot from Outlook in your web browser.
 
 !!! danger "Use only the Children's National SSO version"
     Only Children's National Copilot opened with your Children's National SSO login is HIPAA-compliant.
-    Before entering PHI or germline variant data, check that you are signed in with your Children's National email address.
+    Before entering PHI or germline variant data, check that you are signed in with your Children's National SSO login, not a personal account.
     Copilot with a personal Microsoft account, or without signing in, is not HIPAA-compliant.
 
 ---
