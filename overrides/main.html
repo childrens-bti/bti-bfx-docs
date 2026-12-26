@@ -1,5 +1,11 @@
 {% extends "base.html" %}
 
+{# The theme does not load Barlow semi-bold, which the Core's name uses. #}
+{% block fonts %}
+  {{ super() }}
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Barlow:600&amp;display=fallback">
+{% endblock %}
+
 {#
   toc.integrate makes the left nav nest a page's own headings under its
   link (see partials/nav.html), but upstream base.html then skips
