@@ -46,6 +46,7 @@
   --panel: #f4f7fa;
   --rule: #e6ebf1;
   --brand-on-surface: #2e3c4a;
+  --inline-code: #2b7772;
 }
 
 [data-md-color-scheme="slate"] {
@@ -53,6 +54,7 @@
   --panel: #203040;
   --rule: #2d3f51;
   --brand-on-surface: #f2f3f5;
+  --inline-code: #5cada8;
 }
 
 .md-header {
@@ -67,9 +69,10 @@
   link/hover/active elsewhere, so reusing it here would blur "literal
   value" with "interactive element." (Material's "note" blue #448aff
   was tried first but read as too bright/neon against the dark theme.)
+  Each mode has its own shade, to keep text contrast above 4.5:1.
 */
 .md-typeset code {
-  color: #4d9b96;
+  color: var(--inline-code);
   background-color: #4d9b961a;
 }
 
@@ -173,9 +176,14 @@
   Highlights the restrictions (bold text) in the coding-agents data
   table, e.g. "only with Children's National SSO login" and "No". Uses the brand accent
   orange so the warnings stand out; bold keeps them from being mistaken
-  for links.
+  for links. Light mode needs the darker orange of the warning titles to
+  be readable on white.
 */
 .md-typeset .ai-data-rules strong {
+  color: #a84f00;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .ai-data-rules strong {
   color: var(--md-accent-fg-color);
 }
 
@@ -194,6 +202,8 @@
   --path-pi-hover: #ede3f3;
   --path-staff-tint: #f4faf9;
   --path-staff-hover: #dbeeeb;
+  --panel-pi-hover: #dfcdea;
+  --panel-staff-hover: #bcdfd8;
   --path-muted: #5a6672;
 }
 
@@ -204,6 +214,8 @@
   --path-pi-hover: #3d3158;
   --path-staff-tint: transparent;
   --path-staff-hover: #17494a;
+  --panel-pi-hover: var(--path-pi-hover);
+  --panel-staff-hover: var(--path-staff-hover);
   --path-muted: #bcc7d2;
 }
 
@@ -227,15 +239,29 @@
   Sidebar. Each section heading starts with a tile in its audience color
   (see above), and its pages hang off a thin line below the tile. The
   current page is marked by a thicker piece of that line. The PI section
-  is matched by the pi- prefix of its page names rather than its position, so reordering the nav does not change its color.
+  is matched by the pi- prefix of its page names rather than its
+  position, so reordering the nav does not change its color. Links fill
+  with their audience color on hover, like the home page boxes but a
+  shade stronger in light mode, since the sidebar is tinted; the "On
+  this page" list takes the color of the section being read.
   Desktop only: small screens use the theme's own slide-out menu.
 */
 .md-nav--primary > .md-nav__list > .md-nav__item--section {
   --section-color: var(--path-staff);
+  --section-hover: var(--panel-staff-hover);
 }
 
 .md-nav--primary > .md-nav__list > .md-nav__item--section:has(a[href^="pi-"], a[href*="/pi-"]) {
   --section-color: var(--path-pi);
+  --section-hover: var(--panel-pi-hover);
+}
+
+.md-nav--secondary {
+  --section-hover: var(--panel-staff-hover);
+}
+
+body:has(.md-nav--primary .md-nav__item--active.md-nav__item--section a:is([href^="pi-"], [href*="/pi-"])) .md-nav--secondary {
+  --section-hover: var(--panel-pi-hover);
 }
 
 @media screen and (min-width: 76.25em) {
@@ -276,19 +302,31 @@
     margin: 0 0 0 -0.05rem;
     padding: 0.3rem 0.4rem 0.3rem 0.85rem;
     border-left: 0.15rem solid transparent;
-    border-radius: 0;
+    border-radius: 0.4rem;
     background: none;
+    background-clip: padding-box;
     color: var(--path-muted);
   }
 
   .md-nav--primary > .md-nav__list > .md-nav__item--section > .md-nav > .md-nav__list > .md-nav__item > a.md-nav__link:is(:hover, :focus-visible) {
-    border-left-color: var(--section-color);
+    background-color: var(--section-hover);
     color: var(--brand-on-surface);
   }
 
   .md-nav--primary > .md-nav__list > .md-nav__item--section > .md-nav > .md-nav__list > .md-nav__item--active > .md-nav__link {
     border-left-color: var(--section-color);
+    border-radius: 0 0.4rem 0.4rem 0;
     font-weight: 700;
+    color: var(--brand-on-surface);
+  }
+
+  .md-sidebar--primary .md-nav--primary > .md-nav__list > .md-nav__item:first-child > a.md-nav__link:is(:hover, :focus-visible) {
+    background-color: var(--brand-surface);
+    color: var(--brand-on-surface);
+  }
+
+  .md-sidebar--secondary .md-nav--secondary a.md-nav__link[href]:is(:hover, :focus-visible) {
+    background-color: var(--section-hover);
     color: var(--brand-on-surface);
   }
 }
