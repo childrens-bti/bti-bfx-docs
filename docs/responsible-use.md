@@ -41,11 +41,12 @@ Using AI for bioinformatics (e.g. chatbots, GitHub Copilot) can drastically stre
 However, it is very important to consider the information and data we enter into a chatbot or AI assistant.
 
 !!! danger "Do not"
-    - Paste any identifiable patient data into any tool other than Children's National Codex and Children's National Microsoft Copilot, whether in the form of files or free text. You must be logged into Codex and Copilot with your Children's National SSO login.
+    - Paste any identifiable patient data into any tool other than Children's National Codex, Children's National Claude through Databricks, and Children's National Microsoft Copilot, whether in the form of files or free text. You must be logged into Codex and Copilot with your Children's National SSO login.
+    - Paste any identifiable patient data into Claude unless it is connected through our Databricks workspace. Databricks uses your Children's National SSO login. Signing in to Claude with your Children's National email address and a personal password is **not** SSO, and the Rokita Lab Claude Team is **not** HIPAA-compliant. See [how to check your connection](coding-agents.md#using-claude-through-databricks).
     - Utilize unapproved AI software in conjunction with GitHub or your text editor, so that private repositories are not exposed.
 
-Approved AI tools include Children's National Codex, Children's National Microsoft Copilot, and Claude Code (through the Rokita Lab Claude Team, signed in with your Children's National email address).
+Approved AI tools include Children's National Codex, Children's National Claude through Databricks, Children's National Microsoft Copilot, and Claude Code (through the Rokita Lab Claude Team, signed in with your Children's National email address, not SSO).
 Codex and Claude Code may be used with GitHub and your text editor.
-Each tool has different rules about which data you can use with it. For example, Claude is approved for code but not for PHI.
+Each tool has different rules about which data you can use with it. For example, Claude through Databricks is approved for PHI, but the Rokita Lab Claude Team is not.
 See [Coding Agents](coding-agents.md) for setup instructions and what data each tool can be used with.
 

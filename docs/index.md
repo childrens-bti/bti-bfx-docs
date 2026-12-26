@@ -4,40 +4,56 @@ hide:
   - toc
 ---
 
-# Welcome to the Rokita Lab · BTI Bioinformatics Core Docs
+<div class="home-hero" markdown>
+
+<div class="home-hero__brands">
+  <a class="home-hero__brand" href="https://rokitalab.com" target="_blank" rel="noopener">
+    <span class="home-hero__wordmark">
+      <img class="brand-mark brand-mark--lab brand-on-light" src="img/brand/rokita-lab-horizontal.svg" alt="Rokita Lab">
+      <img class="brand-mark brand-mark--lab brand-on-dark" src="img/brand/rokita-lab-horizontal_dark.svg" alt="Rokita Lab">
+    </span>
+  </a>
+  <a class="home-hero__brand" href="https://rokitalab.com/core/" target="_blank" rel="noopener">
+    <img class="brand-mark brand-mark--core" src="img/brand/bti-core.svg" alt="">
+    <span class="home-hero__name"><small>Brain Tumor Institute</small>Bioinformatics Core</span>
+  </a>
+</div>
+
+# Welcome to our docs
+
+</div>
 
 The Brain Tumor Institute (BTI) Bioinformatics Core at Children's National Hospital, directed by [Dr. Jo Lynne Rokita](https://rokitalab.com/coremembers/00a-jolynne-rokita.html){ target="_blank" rel="noopener" }, partners with investigators on genomic, transcriptomic, and clinical data analysis, from study design through publication.
 This site documents how to work with the Core, along with the practices and infrastructure used by Rokita Lab and Core staff.
 [Meet the Core team](https://rokitalab.com/core/){ target="_blank" rel="noopener" }.
 
-Choose the path that fits you below.
+<div class="paths" markdown>
+<section class="path path--pi" markdown>
 
-<div class="grid cards home-paths" markdown>
+## PIs and collaborators { .path__title }
 
--   :material-handshake-outline:{ .lg .middle } __PIs and collaborators__
+How to start a project with the Core, what we offer, and how we share credit.
 
-    ---
+- [**Submit a request** <span>Tell us about your project</span>][request-form]{ target="_blank" rel="noopener" }
+- [**Working with the Core** <span>Getting started, timelines, and file manifests</span>](pi-working-with-core.md)
+- [**Services** <span>What we offer, from study design to publication</span>](pi-services.md)
+- [**Authorship guidelines** <span>How we handle credit and review</span>](pi-authorship-guidelines.md)
+- [**Data deposition** <span>Submitting data to SRA, GEO, and dbGaP</span>](pi-data-deposition.md)
 
-    How to start a project with the Core, what we offer, and how we share credit.
+</section>
+<section class="path path--staff" markdown>
 
-    - [:octicons-arrow-right-24: Submit a request][request-form]{ target="_blank" rel="noopener" }
-    - [:octicons-arrow-right-24: Working with the Core](pi-working-with-core.md)
-    - [:octicons-arrow-right-24: Services](pi-services.md)
-    - [:octicons-arrow-right-24: Authorship guidelines](pi-authorship-guidelines.md)
-    - [:octicons-arrow-right-24: Data deposition](pi-data-deposition.md)
+## Lab and Core staff { .path__title }
 
--   :material-account-group:{ .lg .middle } __Lab and Core staff__
+Onboarding, tool access, compute, and how we write and review code.
 
-    ---
+- [**Responsible and ethical use** <span>Start here</span>](responsible-use.md)
+- [**CNH-specific onboarding** <span>Accounts and systems for new staff</span>](cnh-onboarding.md)
+- [**Technology access requests** <span>AWS, HPC, L Drive, Databricks, and more</span>](access.md)
+- [**Coding agents** <span>Approved AI tools and their data rules</span>](coding-agents.md)
+- [**Using GitHub** <span>SSH keys, repositories, and data releases</span>](github-general.md)
 
-    Onboarding, tool access, compute, and how we write and review code.
-
-    - [:octicons-arrow-right-24: Responsible and ethical use](responsible-use.md) (start here)
-    - [:octicons-arrow-right-24: CNH-specific onboarding](cnh-onboarding.md)
-    - [:octicons-arrow-right-24: Technology access requests](access.md)
-    - [:octicons-arrow-right-24: Coding agents](coding-agents.md)
-    - [:octicons-arrow-right-24: Using GitHub](github-general.md)
-
+</section>
 </div>
 
 To report a problem with these docs, [file an issue](https://github.com/childrens-bti/bti-bfx-docs/issues).

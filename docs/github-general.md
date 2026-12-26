@@ -6,6 +6,8 @@ icon: simple/github
 
 For general information on using GitHub, [see here](https://git-scm.com/doc).
 
+New to Git, GitHub, or Docker? Start with our [GitHub & Reproducible Research Practices Workshop](https://rokitalab.github.io/github-workshop/), which includes setup instructions and training materials.
+
 ---
 
 ## Setting up a local SSH Key and adding to GitHub
@@ -13,12 +15,12 @@ For general information on using GitHub, [see here](https://git-scm.com/doc).
 On your local computer (or EC2 instance for the first time), run the following command to generate your public SSH key.
 
 ```bash
-ssh-keygen
+ssh-keygen -t ed25519
 <enter>
 <enter>
 <enter>
 
-cat ~/.ssh/id_rsa.pub
+cat ~/.ssh/id_ed25519.pub
 ```
 
 Add this new SSH key to your profile in GitHub by following [these instructions](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account).

@@ -8,29 +8,47 @@ icon: material/robot-outline
 
 ## What Data Can Go Into AI Tools
 
-We have access to three AI tools, and they have different rules about which data you can use with them.
+We have access to four AI tools, and they have different rules about which data you can use with them.
 
 <div class="ai-data-rules" markdown>
 
-| | Children's National Codex | Children's National Microsoft Copilot | Rokita Lab Claude Team |
-|---|---|---|---|
-| HIPAA-compliant | Yes, **only** with Children's National SSO login | Yes, **only** with Children's National SSO login | **No** |
-| Sign in with | Children's National SSO login | Children's National SSO login | Children's National email address only |
-| Protected health information (PHI) | Yes | Yes | **No** |
-| Germline variant data | Yes | Yes | Only pathogenic/likely pathogenic (P/LP) variants that we would release with a manuscript |
-| Raw data files (e.g., FASTQ, BAM/CRAM, germline VCF) | Do not upload; use Codex to write code that runs on the files in AWS, the HPC, or CAVATICA | **No**; do not upload. Raw files stay in AWS, the HPC, or CAVATICA | **No** (except creating MD5 checksums); have Claude write code that you run yourself |
-| Code, de-identified summary data, documentation | Yes | Yes | Yes |
+| | Children's National Codex | Children's National Claude through Databricks | Children's National Microsoft Copilot | Rokita Lab Claude Team |
+|---|---|---|---|---|
+| HIPAA-compliant | Yes, **only** with Children's National SSO login | Yes, **only** when connected through our Databricks workspace | Yes, **only** with Children's National SSO login | **No** |
+| Sign in with | Children's National SSO login | Children's National SSO login to Databricks | Children's National SSO login | Children's National email address with a personal password (**not** SSO) |
+| Protected health information (PHI) | Yes | Yes | Yes | **No** |
+| Germline variant data | Yes | Yes | Yes | Only pathogenic/likely pathogenic (P/LP) variants that we would release with a manuscript |
+| Raw data files (e.g., FASTQ, BAM/CRAM, germline VCF) | Do not upload; use Codex to write code that runs on the files in AWS, the HPC, or CAVATICA | **No** (except creating MD5 checksums); have Claude write code that you run yourself in AWS, the HPC, or CAVATICA | **No**; do not upload. Raw files stay in AWS, the HPC, or CAVATICA | **No** (except creating MD5 checksums); have Claude write code that you run yourself |
+| Code, de-identified summary data, documentation | Yes | Yes | Yes | Yes |
 
 </div>
+
+!!! info "What counts as SSO?"
+    **Single sign-on (SSO)** means you sign in with your Children's National credentials: the username and password you use for your other Children's National accounts.
+    Signing in with your Children's National **email address** and a personal password you created for that tool is **not** SSO.
+    Codex, Copilot, and Claude through Databricks use SSO. The Rokita Lab Claude Team does not.
 
 !!! danger "Codex and Copilot are only HIPAA-compliant when you sign in with your Children's National SSO login"
     The "Yes" answers in the Codex and Copilot columns apply **only** when you sign in with your Children's National single sign-on (SSO) account.
     Codex or Copilot used with a personal account, or without signing in, is **not** HIPAA-compliant; never enter PHI or germline variant data there.
     See [Running Codex Locally](#running-codex-locally) and [Children's National Microsoft Copilot](#childrens-national-microsoft-copilot) for how to sign in correctly.
 
-!!! warning "When in doubt, use Codex"
-    The Rokita Lab Claude Team is not approved for PHI, full germline variant data, or raw files.
-    If your work touches any of these, use Children's National Codex, which the Children's National AI/ML team maintains for this purpose. See [Running Codex Locally](#running-codex-locally) or [Running Codex CLI on an Ubuntu EC2 Instance](#running-codex-cli-on-an-ubuntu-ec2-instance) for setup.
+!!! danger "Claude has two sets of rules, depending on how you connect"
+    Claude is HIPAA-compliant **only** when it is connected through our Databricks workspace.
+    The same apps signed in to the Rokita Lab Claude Team, or to a personal account, are **not**; never enter PHI or germline variant data there.
+    See [Using Claude Through Databricks](#using-claude-through-databricks) for how to connect correctly.
+
+!!! warning "When in doubt, use Codex or Claude through Databricks"
+    The Rokita Lab Claude Team is not approved for PHI or full germline variant data.
+    If your work touches either of these, use Claude through Databricks or Children's National Codex, which the Children's National AI/ML team maintains for this purpose. See [Using Claude Through Databricks](#using-claude-through-databricks), [Running Codex Locally](#running-codex-locally) or [Running Codex CLI on an Ubuntu EC2 Instance](#running-codex-cli-on-an-ubuntu-ec2-instance) for setup.
+
+!!! danger "Do not let Claude read raw data files"
+    This applies to Claude through Databricks **and** the Rokita Lab Claude Team.
+    Claude must not open, read, or process raw data files, such as CRAM, BAM, FASTQ, or germline VCF files, even if you never upload them.
+    When Claude Code runs on an EC2 instance or the HPC, it can open files there directly, so do not ask it to work on them.
+    The only exception is creating MD5 checksums (`md5sum`).
+    Somatic VCF files are OK, since we release them openly.
+    Instead, ask Claude to write the code, and then run that code yourself outside of Claude.
 
 !!! note "Raw data stays in secure environments"
     Raw data files should only be stored and processed in our secure environments: [AWS](aws.md) (a HIPAA-compliant environment), the [HPC](access.md#high-performance-cluster-hpc), or [CAVATICA](cavatica.md).
@@ -43,21 +61,14 @@ We have access to three AI tools, and they have different rules about which data
 
 ---
 
-## Using Claude Code
+## Using Claude Code with the Rokita Lab Claude Team
 
 The Rokita Lab Claude Team includes Claude Code, which can be run from the terminal or through the VS Code extension.
 The steps below cover installation; see the [Claude Code documentation](https://code.claude.com/docs/en/overview) for everything else.
 
-- Sign in with your Children's National email address. Do not use a personal Claude account.
+- Sign in with your Children's National email address. This is not SSO, so this account is **not** HIPAA-compliant. Do not use a personal Claude account.
 - You must be added to the lab's Claude Team access group before you can sign in. Contact Jo Lynne Rokita to request access.
-- Follow the data rules in [What Data Can Go Into AI Tools](#what-data-can-go-into-ai-tools).
-
-!!! danger "Do not let Claude work on raw data files"
-    Claude must not read or process raw data files, such as CRAM, BAM, FASTQ, or germline VCF files.
-    Somatic VCF files are OK, since we release them openly.
-    The only exception is creating MD5 checksums (`md5sum`).
-    This also applies when Claude Code runs on an EC2 instance or the HPC, where it can open files directly.
-    Instead, ask Claude to write the code, and then run that code yourself outside of Claude.
+- Follow the data rules in [What Data Can Go Into AI Tools](#what-data-can-go-into-ai-tools). Do not let Claude read raw data files, including on an EC2 instance or the HPC.
 
 ### Installing Claude Code (Local or EC2)
 
@@ -97,6 +108,105 @@ If you use VS Code Remote-SSH to work on an EC2 instance, install the extension 
 
 ---
 
+## Using Claude Through Databricks
+
+You can also run Claude Code and Claude Desktop through our Databricks workspace.
+You sign in to Databricks with your Children's National SSO login, so you don't need an API key.
+
+This is the institutional version of Claude, and it follows the same data rules as Children's National Codex: PHI and germline variant data are allowed, but raw data files are not.
+This includes raw files that Claude Code could open directly on an EC2 instance or the HPC (see [What Data Can Go Into AI Tools](#what-data-can-go-into-ai-tools)).
+
+!!! danger "Check your connection before entering PHI"
+    Only Claude connected through our Databricks workspace is HIPAA-compliant.
+    Start Claude Code with `ug claude`, and run `ug status` to confirm which workspace you are using.
+    In Claude Desktop, check that you signed in through Databricks, not with a Claude account.
+
+### Before You Start
+
+You must be in both of these groups:
+
+- The group with a Claude policy exception
+- The Databricks Active Directory (AD) group for BTI Bioinformatics
+
+To request access to either group, contact Dr. Rokita.
+
+Then check that you can sign in to the [Databricks workspace](https://adb-4066047606628959.19.azuredatabricks.net/){target="_blank" rel="noopener"} in your browser.
+To use Claude Desktop, install the [latest version](https://claude.com/download) first.
+
+### Set Up Claude Code and Claude Desktop
+
+The Unity Gateway command line tool (`ug`) sets up Claude Code and, if it is installed, Claude Desktop.
+
+1. Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then use it to install `ug` (see the [Databricks quickstart](https://learn.microsoft.com/en-us/azure/databricks/ai-gateway/coding-agent-quickstart)):
+
+    ```bash
+    uv tool install unity-gateway
+    ug --version
+    ```
+
+2. Quit Claude Desktop if it is open, then run:
+
+    ```bash
+    ug configure --agents claude --model-location prod_team_brain_tumor_institute.default
+    ```
+
+    If you are asked for a workspace, enter `https://adb-4066047606628959.19.azuredatabricks.net`.
+    Sign in through your browser when prompted.
+
+3. Start Claude Code from your project directory:
+
+    ```bash
+    cd /path/to/your/project
+    ug claude
+    ```
+
+4. For Claude Desktop, reopen the app and start a conversation in **Code** or **Cowork**.
+
+!!! note "This changes your existing Claude setup"
+    By default, `ug configure` also writes machine-wide Claude Code settings, so it may ask for your computer password.
+    To undo the setup and restore your earlier settings, run `ug revert`.
+
+For other commands, see the [ug CLI reference](https://learn.microsoft.com/en-us/azure/databricks/ai-gateway/coding-agent-ug-cli).
+
+### Set Up Claude Desktop Manually
+
+Use these steps only if `ug` does not work for you.
+
+??? note "Manual setup steps"
+
+    1. In Claude Desktop, go to **Help** → **Troubleshooting** → **Enable Developer Mode**.
+    2. Go to **Developer** → **Configure Third-Party Inference**.
+    3. Enter these settings exactly as shown, with no trailing slashes. The app may label some of them as deprecated, but they still work.
+
+        | Field | Value |
+        |---|---|
+        | Inference provider | `Gateway` |
+        | Credential kind | `Interactive sign-in` |
+        | Gateway base URL | `https://adb-4066047606628959.19.azuredatabricks.net/ai-gateway/anthropic` |
+        | Gateway sign-in | `Browser` |
+        | Client ID | `https://claude.ai/oauth/claude-code-client-metadata` |
+        | Issuer URL | `https://adb-4066047606628959.19.azuredatabricks.net/oidc` |
+        | Bearer token | `Access token` |
+        | Scopes | `ai-gateway` |
+        | Append `offline_access` | Enabled |
+
+    4. Add each model you want to use to the model list, using its full name (`prod_team_brain_tumor_institute.default.<model-name>`). You can find the names in the Databricks workspace. The first model in the list is the default.
+    5. Click **Test connection** and sign in through your browser. Do not continue until the test passes.
+    6. Click **Apply Changes**, then **Save & Restart**.
+    7. When the app reopens, click **Sign in with your organization**, then send a short test message.
+
+### Troubleshooting Claude Through Databricks
+
+| Symptom | Fix |
+|---|---|
+| `ug` setup is not working | Run `ug doctor` to check your installation and get suggested fixes. |
+| A model is missing | Run the `ug configure` command above again. For manual setup, check the model list. |
+| Sign-in fails, or you get a 401 error | Check that you are in both groups listed above; if not, contact Dr. Rokita. For manual setup, also check the Client ID, Issuer URL, Bearer token, and Scopes. |
+| "Invalid client" error (manual setup) | Use the full Client ID URL, including `https://`. |
+| 404 error when you send a message (manual setup) | Check that the base URL ends in `/ai-gateway/anthropic`, not `/v1`, and that the model name is correct. |
+
+---
+
 ## Children's National Microsoft Copilot
 
 Full-time staff can request a Microsoft 365 Copilot license by submitting a ServiceNow ticket.
@@ -104,7 +214,7 @@ Once you have a license, open Copilot from Outlook in your web browser.
 
 !!! danger "Use only the Children's National SSO version"
     Only Children's National Copilot opened with your Children's National SSO login is HIPAA-compliant.
-    Before entering PHI or germline variant data, check that you are signed in with your Children's National email address.
+    Before entering PHI or germline variant data, check that you are signed in with your Children's National SSO login, not a personal account.
     Copilot with a personal Microsoft account, or without signing in, is not HIPAA-compliant.
 
 ---
