@@ -47,11 +47,11 @@ How to start a project with the Core, what we offer, and how we share credit.
 
 Onboarding, tool access, compute, and how we write and review code.
 
-- [**Responsible and ethical use** <span>Start here</span>](responsible-use.md)
-- [**CNH-specific onboarding** <span>Accounts and systems for new staff</span>](cnh-onboarding.md)
-- [**Technology access requests** <span>AWS, HPC, L Drive, Databricks, and more</span>](access.md)
-- [**Coding agents** <span>Approved AI tools and their data rules</span>](coding-agents.md)
-- [**Using GitHub** <span>SSH keys, repositories, and data releases</span>](github-general.md)
+- [**Onboarding** <span>Start here: responsible use, CNH accounts, and tool access</span>](responsible-use.md)
+- [**Compute** <span>AWS, coding agents, CAVATICA, and Docker</span>](aws.md)
+- [**GitHub and code review** <span>Setup, repositories, pull requests, and reviews</span>](github-general.md)
+- [**Team and project management** <span>How we plan and track work</span>](project-mgmt.md)
+- [**Resources** <span>Background reading and how to update these docs</span>](literature.md)
 
 </section>
 </div>
