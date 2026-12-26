@@ -46,7 +46,8 @@
   --panel: #f4f7fa;
   --rule: #e6ebf1;
   --brand-on-surface: #2e3c4a;
-  --inline-code: #2b7772;
+  --inline-code: #415569;
+  --inline-code-bg: #e9eef4;
 }
 
 [data-md-color-scheme="slate"] {
@@ -54,7 +55,8 @@
   --panel: #203040;
   --rule: #2d3f51;
   --brand-on-surface: #f2f3f5;
-  --inline-code: #5cada8;
+  --inline-code: #b9cbde;
+  --inline-code-bg: #2a3b4e;
 }
 
 .md-header {
@@ -63,17 +65,15 @@
 }
 
 /*
-  Inline code (single backtick) previously blended into prose - a
-  plain gray background with default text color. Tint it a muted
-  teal rather than the brand accent orange - orange already means
-  link/hover/active elsewhere, so reusing it here would blur "literal
-  value" with "interactive element." (Material's "note" blue #448aff
-  was tried first but read as too bright/neon against the dark theme.)
+  Inline code (single backtick) blends into prose with the theme's plain
+  gray. Use the brand slate on a pale slate background instead: orange
+  means hover or emphasis, and purple and green mark the audience
+  sections. Links are slate too, but underlined and with no background.
   Each mode has its own shade, to keep text contrast above 4.5:1.
 */
 .md-typeset code {
   color: var(--inline-code);
-  background-color: #4d9b961a;
+  background-color: var(--inline-code-bg);
 }
 
 /*
