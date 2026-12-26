@@ -42,12 +42,16 @@
   and section stripes instead.
 */
 :root {
-  --brand-surface: #eef2f7;
+  --brand-surface: #e6ecf3;
+  --panel: #f4f7fa;
+  --rule: #e6ebf1;
   --brand-on-surface: #2e3c4a;
 }
 
 [data-md-color-scheme="slate"] {
-  --brand-surface: #1a2533;
+  --brand-surface: #2a3b4e;
+  --panel: #203040;
+  --rule: #2d3f51;
   --brand-on-surface: #f2f3f5;
 }
 
@@ -109,9 +113,9 @@
   wraps tables in a scrollable div (.md-typeset__scrollwrap) does not
   fire here (verified: absent even from the post-JS DOM), so make the
   table itself the scroll container instead of relying on it. The
-  local-attached gradients hide the accent-colored "scroll shadow"
+  local-attached gradients hide the "scroll shadow"
   once you've scrolled to that edge; the scroll-attached gradients
-  paint the shadow itself, in the brand accent color.
+  paint the shadow itself.
 */
 .md-typeset table:not([class]) {
   display: block;
@@ -122,8 +126,8 @@
   background:
     linear-gradient(to right, var(--md-default-bg-color) 30%, transparent) left / 3rem 100% local no-repeat,
     linear-gradient(to left, var(--md-default-bg-color) 30%, transparent) right / 3rem 100% local no-repeat,
-    linear-gradient(to right, var(--md-accent-fg-color), transparent) left / 0.6rem 100% scroll no-repeat,
-    linear-gradient(to left, var(--md-accent-fg-color), transparent) right / 0.6rem 100% scroll no-repeat;
+    linear-gradient(to right, var(--rule), transparent) left / 0.6rem 100% scroll no-repeat,
+    linear-gradient(to left, var(--rule), transparent) right / 0.6rem 100% scroll no-repeat;
   background-color: var(--md-default-bg-color);
 }
 
@@ -140,7 +144,7 @@
 */
 .md-typeset h2,
 .md-typeset h3 {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 /*
@@ -178,18 +182,29 @@
 /*
   Audience path colors, shared by the home page directory, the sidebar
   section stripes, and the "Coming soon" pill. They follow the Core
-  logo: its top row of tiles is warm (PIs) and its bottom row is cool
-  (staff). Dark mode uses a lighter blue so it stays readable.
+  logo: purple from its top row of tiles (PIs) and green from its bottom
+  row (staff). Neither has another job on the site; orange already means
+  hover or emphasis. Dark mode uses lighter tiles, and outlines
+  instead of filled boxes.
 */
 :root {
-  --path-pi: #e67200;
-  --path-staff: #0077cd;
+  --path-pi: #784d96;
+  --path-staff: #008778;
+  --path-pi-box: #f5f0f8;
+  --path-pi-box-hover: #e8def0;
+  --path-staff-box: #eaf5f3;
+  --path-staff-box-hover: #d3eae6;
   --path-muted: #5a6672;
 }
 
 [data-md-color-scheme="slate"] {
-  --path-staff: #4ba3e3;
-  --path-muted: #a3afbb;
+  --path-pi: #b08fcb;
+  --path-staff: #3db3a3;
+  --path-pi-box: transparent;
+  --path-pi-box-hover: #3d3158;
+  --path-staff-box: transparent;
+  --path-staff-box-hover: #17494a;
+  --path-muted: #bcc7d2;
 }
 
 /*
@@ -205,7 +220,7 @@
   border-radius: 1em;
   font-size: 0.85em;
   color: #ffffff;
-  background-color: var(--path-pi);
+  background-color: #784d96;
 }
 
 /*
@@ -250,7 +265,7 @@
   .md-nav--primary > .md-nav__list > .md-nav__item--section > .md-nav > .md-nav__list {
     margin-left: 0.25rem;
     padding: 0;
-    border-left: 0.05rem solid var(--md-default-fg-color--lightest);
+    border-left: 0.05rem solid var(--rule);
   }
 
   .md-nav--primary > .md-nav__list > .md-nav__item--section > .md-nav > .md-nav__list > .md-nav__item {
@@ -286,7 +301,7 @@
 */
 [data-md-color-scheme="slate"] .md-nav--primary > .md-nav__list > .md-nav__item--section > .md-nav__link,
 [data-md-color-scheme="slate"] .md-nav--primary > .md-nav__list > .md-nav__item:first-child > .md-nav__link,
-[data-md-color-scheme="slate"] .md-typeset .path__title {
+[data-md-color-scheme="slate"] .md-typeset :is(.path__title, .path li strong) {
   color: #f2f3f5;
 }
 
@@ -295,13 +310,13 @@
 }
 
 /*
-  Dark mode uses the same navy background and card surface as the
-  Core's request forms page, so moving between the two feels like one
-  site.
+  Dark mode uses a softer version of the navy on the Core's request
+  forms page, so moving between the two still feels like one site
+  without this one being near black.
 */
 [data-md-color-scheme="slate"] {
-  --md-default-bg-color: #0f1923;
-  --md-code-bg-color: #1a2533;
+  --md-default-bg-color: #182532;
+  --md-code-bg-color: #223243;
 }
 
 /*
@@ -316,6 +331,7 @@
 }
 
 .md-logo .brand-mark,
+.md-header .brand-mark,
 .md-typeset .brand-mark {
   display: block;
   width: auto;
@@ -343,12 +359,13 @@
   color: var(--brand-on-surface);
 }
 
-.md-typeset .home-hero__brands {
+.home-hero__brands {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem 2.5rem;
 }
 
+.md-header .home-hero__brand,
 .md-typeset .home-hero__brand {
   display: flex;
   align-items: center;
@@ -358,7 +375,7 @@
 }
 
 
-.md-typeset .home-hero__brand:is(:hover, :focus-visible) .home-hero__name {
+.home-hero__brand:is(:hover, :focus-visible) .home-hero__name {
   text-decoration: underline;
 }
 
@@ -367,11 +384,11 @@
   underline it. Draw a matching line instead; the percentages are where
   the words start, end, and sit within rokita-lab-horizontal.svg.
 */
-.md-typeset .home-hero__wordmark {
+.home-hero__wordmark {
   position: relative;
 }
 
-.md-typeset .home-hero__wordmark::after {
+.home-hero__wordmark::after {
   content: "";
   position: absolute;
   top: 72%;
@@ -382,7 +399,7 @@
   opacity: 0;
 }
 
-.md-typeset .home-hero__brand:is(:hover, :focus-visible) .home-hero__wordmark::after {
+.home-hero__brand:is(:hover, :focus-visible) .home-hero__wordmark::after {
   opacity: 1;
 }
 
@@ -395,52 +412,77 @@
 }
 
 /*
-  Letter spacing follows the Core's logo file. The name is medium rather
-  than the file's light weight, to balance the lab wordmark beside it.
+  Letter spacing follows the Core's logo file. The weights are
+  heavier than the file's, to balance the lab wordmark beside it. The
+  semi-bold (600) is loaded in overrides/main.html.
 */
-.md-typeset .home-hero__name {
+.home-hero__name {
   font-size: 1.1rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.03em;
   line-height: 1.2;
 }
 
-.md-typeset .home-hero__name small {
+.home-hero__name small {
   display: block;
   font-size: 0.65rem;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: 0.11em;
-  opacity: 0.85;
 }
 
 .md-typeset .home-hero h1 {
   margin: 2rem 0 0;
   font-size: 2.2rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--brand-on-surface);
 }
 
 /*
-  Home page directory: two open columns, one per audience, instead of
-  cards. Each column starts with its row of tiles from the Core logo.
-  Every entry is a full-width link; its tile grows into a bar on hover
-  or keyboard focus.
+  Home page directory: two rounded boxes, one per audience, tinted purple
+  for PIs and green for staff after the two rows of the Core logo. Each
+  starts with its row of tiles from the logo. Rows have no lines; every
+  entry is a full-width link that lights up on hover or keyboard focus.
 */
 .md-typeset .paths {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-  gap: 2.5rem 3rem;
-  margin: 2.5rem 0;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+/* The boxes share rows, so their lists start at the same height. */
+.md-typeset .path {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  padding: 1.4rem 0.8rem 0.9rem;
+  border: 0.075rem solid transparent;
+  border-radius: 1rem;
+  background: var(--path-box);
+}
+
+/* Dark mode: an outline and a title in the audience color, no fill. */
+[data-md-color-scheme="slate"] .md-typeset .path {
+  border-color: var(--path-color);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .path .path__title {
+  color: var(--path-color);
 }
 
 .md-typeset .path--pi {
   --path-color: var(--path-pi);
+  --path-box: var(--path-pi-box);
+  --path-box-hover: var(--path-pi-box-hover);
   --path-tiles: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 28'%3E%3Crect x='0' width='28' height='28' rx='4' fill='%23ffb500'/%3E%3Crect x='36' width='28' height='28' rx='4' fill='%23e67200'/%3E%3Crect x='72' width='28' height='28' rx='4' fill='%23784d96'/%3E%3C/svg%3E");
 }
 
 .md-typeset .path--staff {
   --path-color: var(--path-staff);
+  --path-box: var(--path-staff-box);
+  --path-box-hover: var(--path-staff-box-hover);
   --path-tiles: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 28'%3E%3Crect x='0' width='28' height='28' rx='4' fill='%230077cd'/%3E%3Crect x='36' width='28' height='28' rx='4' fill='%23008fad'/%3E%3Crect x='72' width='28' height='28' rx='4' fill='%23008778'/%3E%3C/svg%3E");
 }
 
@@ -448,17 +490,18 @@
   content: "";
   display: block;
   width: 3.6rem;
+  margin-left: 0.7rem;
   aspect-ratio: 100 / 28;
   background: var(--path-tiles) no-repeat;
 }
 
 .md-typeset .path__title {
-  margin: 0.9rem 0 0.4rem;
+  margin: 0.9rem 0.7rem 0.4rem;
   font-size: 1.25rem;
 }
 
 .md-typeset .path > p {
-  margin: 0 0 1rem;
+  margin: 0 0.7rem 0.7rem;
   color: var(--path-muted);
 }
 
@@ -469,44 +512,25 @@
 
 .md-typeset .path ul li {
   margin: 0;
-  border-top: 0.05rem solid var(--md-default-fg-color--lightest);
 }
 
 .md-typeset .path li a {
-  position: relative;
   display: block;
-  padding: 0.65rem 0 0.65rem 1.4rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 0.6rem;
   color: var(--md-default-fg-color);
   text-decoration: none;
-  transition: padding-left 150ms ease;
-}
-
-.md-typeset .path li a::before {
-  content: "";
-  position: absolute;
-  top: 0.95rem;
-  left: 0;
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 0.1rem;
-  background-color: var(--path-color);
-  transition: top 150ms ease, width 150ms ease, height 150ms ease;
+  transition: background-color 125ms ease;
 }
 
 .md-typeset .path li a:is(:hover, :focus-visible) {
-  padding-left: 1.7rem;
+  background: var(--path-box-hover);
   color: var(--md-default-fg-color);
-}
-
-.md-typeset .path li a:is(:hover, :focus-visible)::before {
-  top: 0.55rem;
-  width: 0.25rem;
-  height: calc(100% - 1.1rem);
 }
 
 .md-typeset .path li strong {
   display: block;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .md-typeset .path li span {
@@ -514,24 +538,56 @@
   color: var(--path-muted);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .md-typeset .path li a,
-  .md-typeset .path li a::before {
-    transition: none;
-  }
-}
-
 /*
-  The home page already shows both logos in full, so hide the small ones
-  in its header and line the site name up with the sidebar.
+  On the home page the header shows both logos in full, in place of the
+  small ones and the site title. Small screens have no room for that, so
+  there the logos open the page and the header keeps its title.
 */
+.home-hero__brands--header,
 body:has(.home-hero) .md-header .md-logo {
   display: none;
 }
 
 @media screen and (min-width: 76.25em) {
-  body:has(.home-hero) .md-header__title {
+  body:has(.home-hero) .home-hero__brands--header {
+    display: flex;
+    flex: none;
+    flex-wrap: nowrap;
+    gap: 1.6rem;
     margin-left: 0.5rem;
+  }
+
+  .md-header .brand-mark--lab {
+    height: 1.7rem;
+  }
+
+  .md-header .brand-mark--core {
+    height: 1.35rem;
+  }
+
+  .md-header .home-hero__brand {
+    gap: 0.5rem;
+  }
+
+  .md-header .home-hero__name {
+    font-size: 0.8rem;
+    line-height: 1.15;
+  }
+
+  .md-header .home-hero__name small {
+    font-size: 0.5rem;
+  }
+
+  body:has(.home-hero) .md-header__title {
+    visibility: hidden;
+  }
+
+  .md-typeset .home-hero__brands {
+    display: none;
+  }
+
+  .md-typeset .home-hero h1 {
+    margin-top: 0;
   }
 }
 
@@ -543,4 +599,154 @@ body:has(.home-hero) .md-header .md-logo {
 .md-header .md-source:is(:hover, :focus-visible) {
   color: var(--md-accent-fg-color);
   opacity: 1;
+}
+
+/*
+  Panels. The sidebar is a tinted panel that runs from the header to the
+  footer and out to the left edge of the window, and a divider separates
+  the page from its table of contents. Desktop only: small screens show
+  one column.
+*/
+@media screen and (min-width: 76.25em) {
+  .md-main {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .md-main__inner {
+    position: relative;
+    z-index: 0;
+    flex-grow: 1;
+    width: 100%;
+    height: auto;
+    margin-top: 0;
+  }
+
+  .md-main__inner::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 calc(100% - 12.1rem) 0 calc(50% - 50vw);
+    background: var(--panel);
+  }
+
+  .md-content > .md-content__inner,
+  [dir="ltr"] .md-sidebar--primary:not([hidden]) ~ .md-content > .md-content__inner,
+  [dir="ltr"] .md-sidebar--secondary:not([hidden]) ~ .md-content > .md-content__inner {
+    margin-right: 1.8rem;
+    margin-left: 1.8rem;
+    padding-top: 1.4rem;
+  }
+
+  .md-sidebar--secondary:not([hidden]) ~ .md-content {
+    border-right: 0.05rem solid var(--rule);
+  }
+
+  .md-sidebar--secondary {
+    padding-top: 1.6rem;
+    padding-left: 0.6rem;
+  }
+}
+
+/* A divider opens each section; a --- before the heading would double it. */
+.md-content__inner > h2 {
+  margin-top: 2rem;
+  padding-top: 1.4rem;
+  border-top: 0.05rem solid var(--rule);
+}
+
+.md-typeset hr {
+  border-bottom-color: var(--rule);
+}
+
+.md-content__inner > hr:has(+ h2) {
+  display: none;
+}
+
+.md-content__inner > h1 + h2,
+.md-content__inner > h1 + hr + h2 {
+  margin-top: 0;
+}
+
+/*
+  Notes, warnings, and collapsible lists: no icons or boxes, just text
+  between dividers. Neighbors share a divider, so a run of them reads as
+  one list. Color is kept for the titles of warnings (orange) and hard
+  rules (red). The .md-content prefix outranks the theme's own rules.
+*/
+.md-content .md-typeset :is(.admonition, details) {
+  --title-color: var(--brand-on-surface);
+
+  margin: 1.4rem 0;
+  padding: 0;
+  border: solid var(--rule);
+  border-width: 0.05rem 0;
+  border-radius: 0;
+  background: none;
+  font-size: 0.7rem;
+}
+
+.md-content .md-typeset :is(.warning, .caution, .attention) {
+  --title-color: #a84f00;
+}
+
+.md-content .md-typeset :is(.danger, .error) {
+  --title-color: #c4002b;
+}
+
+[data-md-color-scheme="slate"] .md-content .md-typeset :is(.warning, .caution, .attention) {
+  --title-color: #ffa64d;
+}
+
+[data-md-color-scheme="slate"] .md-content .md-typeset :is(.danger, .error) {
+  --title-color: #ff8095;
+}
+
+.md-content .md-typeset :is(.admonition, details):has(+ :is(.admonition, details)) {
+  margin-bottom: 0;
+}
+
+.md-content .md-typeset :is(.admonition, details) + :is(.admonition, details) {
+  margin-top: 0;
+  border-top: 0;
+}
+
+/* The section divider already closes a list that ends a section. */
+.md-content .md-typeset :is(.admonition, details):has(+ h2, + hr + h2) {
+  border-bottom: 0;
+}
+
+.md-content .md-typeset :is(.admonition-title, summary)::before {
+  display: none;
+}
+
+.md-content .md-typeset :is(.admonition-title, summary) {
+  margin: 0;
+  padding: 0.75rem 0 0;
+  border-radius: 0;
+  color: var(--title-color);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.md-content .md-typeset :is(.admonition, details) > .admonition-title + * {
+  margin-top: 0.2rem;
+}
+
+.md-content .md-typeset :is(.admonition, details) > :last-child {
+  margin-bottom: 0.75rem;
+}
+
+.md-content .md-typeset details > :is(summary, .admonition-title) {
+  margin: 0;
+  padding: 0.6rem 2rem 0.6rem 0;
+}
+
+.md-content .md-typeset details > :is(summary, .admonition-title)::after {
+  top: 0.65rem;
+  color: var(--path-muted);
+}
+
+.md-content .md-typeset details > :is(summary, .admonition-title) + * {
+  margin-top: 0;
 }
