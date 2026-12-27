@@ -1,10 +1,13 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
     
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
+      
       
       
       
@@ -19,19 +22,19 @@
         
       
       
-      <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="zensical-0.1.0">
+      <link rel="icon" href="../img/brand/favicon.svg">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
-        <title>Working with the Core - Rokita Lab · BTI Bioinformatics Core | Docs</title>
+        <title>Working with the Core - Rokita Lab & BTI Bioinformatics Core Docs</title>
       
     
     
       
         
       
-      <link rel="stylesheet" href="../assets/stylesheets/modern/main.4ab2de0c.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
@@ -39,6 +42,7 @@
         <link rel="stylesheet" href="../assets/stylesheets/modern/palette.b60ce83d.min.css">
       
       
+      
 
 
     
@@ -46,6 +50,7 @@
       
     
     
+  
       
         
         
@@ -54,10 +59,12 @@
         <style>:root{--md-text-font:"Barlow";--md-code-font:"Roboto Mono"}</style>
       
     
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Barlow:600&amp;display=fallback">
+
     
       <link rel="stylesheet" href="../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -91,26 +98,42 @@
     
       
 
+
   
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="./.." title="Rokita Lab · BTI Bioinformatics Core | Docs" class="md-header__button md-logo" aria-label="Rokita Lab · BTI Bioinformatics Core | Docs" data-md-component="logo">
+    <a href="./.." title="Rokita Lab &amp; BTI Bioinformatics Core Docs" class="md-header__button md-logo" aria-label="Rokita Lab & BTI Bioinformatics Core Docs" data-md-component="logo">
       
-  
-  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
-
+<span class="brand-marks">
+  <img class="brand-mark brand-mark--lab brand-on-light" src="../img/brand/rokita-lab-mark.svg" alt="Rokita Lab">
+  <img class="brand-mark brand-mark--lab brand-on-dark" src="../img/brand/rokita-lab-mark_dark.svg" alt="Rokita Lab">
+  <img class="brand-mark brand-mark--core" src="../img/brand/bti-core.svg" alt="BTI Bioinformatics Core">
+</span>
     </a>
     <label class="md-header__button md-icon" for="__drawer">
       
       <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
       <span class="md-visually-hidden">Navigation</span>
     </label>
+    
+    <div class="home-hero__brands home-hero__brands--header">
+      <a class="home-hero__brand" href="https://rokitalab.com" target="_blank" rel="noopener">
+        <span class="home-hero__wordmark">
+          <img class="brand-mark brand-mark--lab brand-on-light" src="../img/brand/rokita-lab-horizontal.svg" alt="Rokita Lab">
+          <img class="brand-mark brand-mark--lab brand-on-dark" src="../img/brand/rokita-lab-horizontal_dark.svg" alt="Rokita Lab">
+        </span>
+      </a>
+      <a class="home-hero__brand" href="https://rokitalab.com/core/" target="_blank" rel="noopener">
+        <img class="brand-mark brand-mark--core" src="../img/brand/bti-core.svg" alt="">
+        <span class="home-hero__name"><small>Brain Tumor Institute</small>Bioinformatics Core</span>
+      </a>
+    </div>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Rokita Lab · BTI Bioinformatics Core | Docs
+            Rokita Lab & BTI Bioinformatics Core Docs
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -208,13 +231,15 @@
 
 <nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="./.." title="Rokita Lab · BTI Bioinformatics Core | Docs" class="md-nav__button md-logo" aria-label="Rokita Lab · BTI Bioinformatics Core | Docs" data-md-component="logo">
+    <a href="./.." title="Rokita Lab &amp; BTI Bioinformatics Core Docs" class="md-nav__button md-logo" aria-label="Rokita Lab & BTI Bioinformatics Core Docs" data-md-component="logo">
       
-  
-  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
-
+<span class="brand-marks">
+  <img class="brand-mark brand-mark--lab brand-on-light" src="../img/brand/rokita-lab-mark.svg" alt="Rokita Lab">
+  <img class="brand-mark brand-mark--lab brand-on-dark" src="../img/brand/rokita-lab-mark_dark.svg" alt="Rokita Lab">
+  <img class="brand-mark brand-mark--core" src="../img/brand/bti-core.svg" alt="BTI Bioinformatics Core">
+</span>
     </a>
-    Rokita Lab · BTI Bioinformatics Core | Docs
+    Rokita Lab & BTI Bioinformatics Core Docs
   </label>
   
     <div class="md-nav__source">
@@ -779,7 +804,7 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>Docker</title><path d="M13.983 11.078h2.119a.186.186 0 0 0 .186-.185V9.006a.186.186 0 0 0-.186-.186h-2.119a.185.185 0 0 0-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 0 0 .186-.186V3.574a.186.186 0 0 0-.186-.185h-2.118a.185.185 0 0 0-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 0 0 .186-.186V6.29a.186.186 0 0 0-.186-.185h-2.118a.185.185 0 0 0-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 0 0 .184-.186V6.29a.185.185 0 0 0-.185-.185H8.1a.185.185 0 0 0-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 0 0 .185-.186V6.29a.185.185 0 0 0-.185-.185H5.136a.186.186 0 0 0-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 0 0 .186-.185V9.006a.186.186 0 0 0-.186-.186h-2.118a.185.185 0 0 0-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 0 0 .184-.185V9.006a.185.185 0 0 0-.184-.186h-2.12a.185.185 0 0 0-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 0 0 .185-.185V9.006a.185.185 0 0 0-.184-.186h-2.12a.186.186 0 0 0-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 0 0 .184-.185V9.006a.185.185 0 0 0-.184-.186h-2.12a.185.185 0 0 0-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51q-.508.001-1.01.087c-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.75.75 0 0 0-.75.748 11.4 11.4 0 0 0 .692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137a15.7 15.7 0 0 0 2.93-.266 12.3 12.3 0 0 0 3.823-1.389 10.5 10.5 0 0 0 2.61-2.136c1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>Docker</title><path d="M20.5 5A2.5 2.5 0 0 0 18 7.5 2.5 2.5 0 0 0 15.5 5H12v2a3 3 0 0 0 3 3h1.5v1.5H15A4.5 4.5 0 0 1 10.5 7V5H4a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h11a4 4 0 0 0 4-4v-5h2a3 3 0 0 0 3-3V5Z"/></svg>
   
   <span class="md-ellipsis">
     
@@ -1326,6 +1351,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#file-manifests" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        File Manifests
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#prioritization-and-scheduling" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1404,7 +1440,10 @@
   
     <a href="https://github.com/childrens-bti/bti-bfx-docs/edit/main/docs/pi-working-with-core.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-pen" viewBox="0 0 24 24"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"/></svg>
+      <span aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-pen" viewBox="0 0 24 24"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"/></svg>
+      </span>
+      <span class="md-visually-hidden">Edit this page</span>
     </a>
   
   
@@ -1432,6 +1471,78 @@ Early involvement allows the Core to contribute meaningfully to study design, wh
 </ul>
 </li>
 </ol>
+<h2 id="file-manifests">File Manifests</h2>
+<p>A file manifest is a spreadsheet that lists each data file you are sending us and describes the sample it came from.
+We use it to check that your files arrived intact and to link each file to the right sample.</p>
+<ol>
+<li><strong>Download the template</strong> for your data type from the table below. If you have more than one data type, fill out one manifest for each.</li>
+<li><strong>Fill in the <code>Manifest Template</code> tab</strong>, with one row per file. The <code>Data Dictionary</code> tab explains each column, whether it is required, and which values are allowed.</li>
+<li>
+<p><strong>Leave the Core's columns blank</strong>, even if they are marked as required. The Core fills in every column marked <code>True</code> under <code>BTI Derived</code> in the <code>Data Dictionary</code> tab, including <code>participant_id</code>, <code>event_id</code>, and <code>aliquot_id</code>. Do not make up your own IDs for these columns; put your sample names in the <code>external_</code> columns.</p>
+<p><strong>Exception for models:</strong> for samples from models, such as cell lines, xenografts, and organoids, fill in <code>parental_model_id</code> and <code>model_id</code>, and enter the <code>parental_model_id</code> value in <code>participant_id</code> too.</p>
+</li>
+<li>
+<p><strong>Send us the manifest with your data.</strong> If you are using the L Drive, save it alongside the raw data (see <a href="../access/#instructions-for-depositing-data-into-cancerimmunology-bti">depositing data</a>).</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Data type</th>
+<th>Template</th>
+<th>Column details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WGS, WXS, or targeted panel</td>
+<td><a href="https://github.com/childrens-bti/manifest-template/raw/main/excel_templates/wgs_wxs_panel_manifest_template.xlsx">Excel</a></td>
+<td><a href="https://github.com/childrens-bti/manifest-template/blob/main/docs/wgs_wxs_panel_manifest_template.md">Field guide</a></td>
+</tr>
+<tr>
+<td>RNA-seq or miRNA-seq</td>
+<td><a href="https://github.com/childrens-bti/manifest-template/raw/main/excel_templates/rnaseq_mirnaseq_manifest_template.xlsx">Excel</a></td>
+<td><a href="https://github.com/childrens-bti/manifest-template/blob/main/docs/rnaseq_mirnaseq_manifest_template.md">Field guide</a></td>
+</tr>
+<tr>
+<td>TIRTL-seq</td>
+<td><a href="https://github.com/childrens-bti/manifest-template/raw/main/excel_templates/tirtl_manifest_template.xlsx">Excel</a></td>
+<td><a href="https://github.com/childrens-bti/manifest-template/blob/main/docs/tirtl_manifest_template.md">Field guide</a></td>
+</tr>
+<tr>
+<td>Single cell: 10x Flex</td>
+<td><a href="https://github.com/childrens-bti/manifest-template/raw/main/excel_templates/single_cell_flex_manifest_template.xlsx">Excel</a></td>
+<td><a href="https://github.com/childrens-bti/manifest-template/blob/main/docs/single_cell_flex_manifest_template.md">Field guide</a></td>
+</tr>
+<tr>
+<td>Single cell: CITE-seq, BCR, or TCR</td>
+<td><a href="https://github.com/childrens-bti/manifest-template/raw/main/excel_templates/single_cell_citeseq_bcrtcr_manifest_template.xlsx">Excel</a></td>
+<td><a href="https://github.com/childrens-bti/manifest-template/blob/main/docs/single_cell_citeseq_bcrtcr_manifest_template.md">Field guide</a></td>
+</tr>
+<tr>
+<td>Spatial</td>
+<td><a href="https://github.com/childrens-bti/manifest-template/raw/main/excel_templates/single_cell_spatial_manifest_template.xlsx">Excel</a></td>
+<td><a href="https://github.com/childrens-bti/manifest-template/blob/main/docs/single_cell_spatial_manifest_template.md">Field guide</a></td>
+</tr>
+<tr>
+<td>Methylation</td>
+<td><a href="https://github.com/childrens-bti/manifest-template/raw/main/excel_templates/methylation_manifest_template.xlsx">Excel</a></td>
+<td><a href="https://github.com/childrens-bti/manifest-template/blob/main/docs/methylation_manifest_template.md">Field guide</a></td>
+</tr>
+<tr>
+<td>Proteomics</td>
+<td><a href="https://github.com/childrens-bti/manifest-template/raw/main/excel_templates/proteomics_manifest_template.xlsx">Excel</a></td>
+<td><a href="https://github.com/childrens-bti/manifest-template/blob/main/docs/proteomics_manifest_template.md">Field guide</a></td>
+</tr>
+<tr>
+<td>Immunopeptidomics</td>
+<td><a href="https://github.com/childrens-bti/manifest-template/raw/main/excel_templates/immunopeptidomics_manifest_template.xlsx">Excel</a></td>
+<td><a href="https://github.com/childrens-bti/manifest-template/blob/main/docs/immunopeptidomics_manifest_template.md">Field guide</a></td>
+</tr>
+</tbody>
+</table>
+<p>CSV versions and the full validation rules are in the <a href="https://github.com/childrens-bti/manifest-template">manifest-template repository</a>.
+If your data type isn't listed or you're not sure how to fill in a column, ask the Core before sending your files.</p>
 <h2 id="prioritization-and-scheduling">Prioritization and Scheduling</h2>
 <p>The Core plans work in two-week sprints.
 New requests are reviewed and prioritized during sprint planning, so turnaround time depends on current workload and priority relative to other active projects.
@@ -1543,7 +1654,8 @@ See <a href="../pi-data-deposition/">Data Deposition</a> for the repositories we
       <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.sections","navigation.expand","navigation.top","navigation.instant","search.suggest","search.highlight","content.code.copy","content.action.edit","toc.follow","toc.integrate"],"redirect":"../redirect.json","search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      <script src="../assets/javascripts/bundle.3509a7a6.min.js"></script>
+      
       
     
   </body>
