@@ -1,4 +1,4 @@
-site_name: "Rokita Lab · BTI Bioinformatics Core | Docs"
+site_name: "Rokita Lab & BTI Bioinformatics Core Docs"
 repo_url: https://github.com/childrens-bti/bti-bfx-docs
 repo_name: childrens-bti/bti-bfx-docs
 edit_uri: edit/main/docs/
@@ -65,6 +65,7 @@ theme:
   name: material
   custom_dir: overrides
   variant: modern
+  favicon: img/brand/favicon.svg
   font:
     text: Barlow
     code: Roboto Mono
