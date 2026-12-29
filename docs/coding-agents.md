@@ -222,11 +222,12 @@ Once you have a license, open Copilot from Outlook in your web browser.
 ## Running Codex Locally
 
 The AI/ML team at Children's National maintains internal coding agents for our use. 
-Follow the guide at [Children's National Codex CLI setup guide](https://aiml-apim-dev.azure-api.net/developer-docs/code-assistants/codex-cli-setup/) for the supported-user requirements, Codex installation, the `cnh-token.py` authentication script, and the Azure/APIM configuration. 
+Follow the guide at [Children's National Codex CLI setup guide](https://aiml-apim-dev.azure-api.net/developer-docs/Coding%20Assistants/codex-cli-setup/) for the supported-user requirements, Codex installation, the `cnh-token.py` authentication script, and the Azure/APIM configuration. 
+To request access, see [AI/ML Requests](access.md#aiml-requests).
 
 ### Prerequisites
 
-- Codex CLI version 0.146.0 is installed on your computer. (version 0.147 does not work with our Azure models.)
+- The latest version of Codex CLI is installed on your computer.
 - Python 3.12 or later.
 - The `cnh-token.py` script has been downloaded from the Children's National setup guide.
 - You are in an approved user group for the Children's National coding-assistant endpoint.
@@ -236,8 +237,25 @@ Follow the guide at [Children's National Codex CLI setup guide](https://aiml-api
 # Make yourself an admin and install the codex CLI
 brew install node
 brew install nvm
-npm install -g @openai/codex@0.146.0
+npm install -g @openai/codex
 ```
+
+To update Codex later, run the last command again.
+
+### Open the ChatGPT App
+
+Once Codex is installed, you can open the ChatGPT desktop app from your terminal:
+
+```bash
+codex app
+```
+
+If the app is not installed yet, this command opens its installer.
+To open the app in a specific project, add the path: `codex app /path/to/your/project`.
+
+!!! danger "Check how you are signed in before entering PHI"
+    The app follows the same rule as the rest of Codex: it is only HIPAA-compliant with your Children's National SSO login.
+    Do not enter PHI or germline variant data if the app is signed in with a personal ChatGPT account.
 
 ---
 
@@ -250,7 +268,7 @@ The steps below address the EC2-specific authentication flow.
 
 ### Prerequisites
 
-- Codex CLI version 0.146.0 is installed on the EC2 instance. (version 0.147 does not work with our Azure models.)
+- The latest version of Codex CLI is installed on the EC2 instance.
 - Python 3.12 or later is available on the instance.
 - The `cnh-token.py` script has been downloaded from the Children's National setup guide.
 - You can connect to the instance over SSH from your local computer.
@@ -390,33 +408,6 @@ Persist `~/.codex` on storage that survives instance replacement if you want to
 retain the configuration and token cache. Treat the cache as sensitive and do
 not commit it to a repository.
 
-### Known endpoint compatibility issue
-
-!!! warning
-    On the Children's National APIM endpoint, newer Codex CLI version 0.147 may fail with `gpt-5.6-*`
-    models and report an error like:
-
-    ```text
-    Invalid 'input[0].tools[0].description': empty string ...
-    ```
-
-    This appears to be fixed in version 0.148.
-
-If this occurs on every prompt, upgrade your codex to the latest version:
-
-```bash
-sudo npm install -g @openai/codex
-codex --version
-```
-
-Restart Codex after changing the CLI version. If rolling back is not possible,
-use `gpt-5.5-aiml` in the top-level `model` setting and in any profile that you
-use in `~/.codex/config.toml`:
-
-```toml
-model = "gpt-5.5-aiml"
-```
-
 ### Troubleshooting
 
 | Symptom | Cause | Fix |
@@ -425,7 +416,7 @@ model = "gpt-5.5-aiml"
 | The script says no browser was found and waits | The EC2 instance is headless and is waiting for the callback. | Leave it running, read the published port, start the SSH tunnel, and complete sign-in. |
 | The browser cannot reach `localhost:<PORT>` | The tunnel is not running or uses a stale/wrong port. | Use the port from the current published-port message, verify it against the `Auth URI`, and start the tunnel again. |
 | Codex appears frozen on launch | The authentication command is waiting for the browser callback. | Complete the sign-in flow or inspect the authentication terminal for errors. |
-| `tools[0].description: empty string` appears on every prompt | The CLI and `gpt-5.6-*` model are incompatible with this endpoint. | Install `@openai/codex@0.146` or use `gpt-5.5-aiml`. |
+| `tools[0].description: empty string` appears on every prompt | Your Codex CLI version is out of date. | Run `sudo npm install -g @openai/codex`, then restart Codex. If the error continues, check that your `config.toml` matches the [setup guide](https://aiml-apim-dev.azure-api.net/developer-docs/Coding%20Assistants/codex-cli-setup/). |
 | Codex cannot find `msal` at authentication time | The auth command points to a different Python installation. | Set `command` to the full path `~/.codex/venv/bin/python`. |
 
 Verify the authentication interpreter at any time:
