@@ -1607,17 +1607,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#known-endpoint-compatibility-issue" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Known endpoint compatibility issue
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#troubleshooting" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1962,7 +1951,7 @@ Follow the guide at <a href="https://aiml-apim-dev.azure-api.net/developer-docs/
 To request access, see <a href="../access/#aiml-requests">AI/ML Requests</a>.</p>
 <h3 id="prerequisites">Prerequisites</h3>
 <ul>
-<li>Codex CLI version 0.146.0 is installed on your computer. (version 0.147 does not work with our Azure models.)</li>
+<li>The latest version of Codex CLI is installed on your computer.</li>
 <li>Python 3.12 or later.</li>
 <li>The <code>cnh-token.py</code> script has been downloaded from the Children's National setup guide.</li>
 <li>You are in an approved user group for the Children's National coding-assistant endpoint.</li>
@@ -1971,8 +1960,9 @@ To request access, see <a href="../access/#aiml-requests">AI/ML Requests</a>.</p
 <div class="highlight"><pre><span></span><code><span class="c1"># Make yourself an admin and install the codex CLI</span>
 brew<span class="w"> </span>install<span class="w"> </span>node
 brew<span class="w"> </span>install<span class="w"> </span>nvm
-npm<span class="w"> </span>install<span class="w"> </span>-g<span class="w"> </span>@openai/codex@0.146.0
+npm<span class="w"> </span>install<span class="w"> </span>-g<span class="w"> </span>@openai/codex
 </code></pre></div>
+<p>To update Codex later, run the last command again.</p>
 <h3 id="open-the-chatgpt-app">Open the ChatGPT App</h3>
 <p>Once Codex is installed, you can open the ChatGPT desktop app from your terminal:</p>
 <div class="highlight"><pre><span></span><code>codex<span class="w"> </span>app
@@ -1991,7 +1981,7 @@ The instance does not need a browser: the browser on your local computer complet
 The steps below address the EC2-specific authentication flow.</p>
 <h3 id="prerequisites_1">Prerequisites</h3>
 <ul>
-<li>Codex CLI version 0.146.0 is installed on the EC2 instance. (version 0.147 does not work with our Azure models.)</li>
+<li>The latest version of Codex CLI is installed on the EC2 instance.</li>
 <li>Python 3.12 or later is available on the instance.</li>
 <li>The <code>cnh-token.py</code> script has been downloaded from the Children's National setup guide.</li>
 <li>You can connect to the instance over SSH from your local computer.</li>
@@ -2090,24 +2080,6 @@ if the token cache is removed when the instance is rebuilt.</p>
 <p>Persist <code>~/.codex</code> on storage that survives instance replacement if you want to
 retain the configuration and token cache. Treat the cache as sensitive and do
 not commit it to a repository.</p>
-<h3 id="known-endpoint-compatibility-issue">Known endpoint compatibility issue</h3>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>On the Children's National APIM endpoint, newer Codex CLI version 0.147 may fail with <code>gpt-5.6-*</code>
-models and report an error like:</p>
-<div class="highlight"><pre><span></span><code>Invalid 'input[0].tools[0].description': empty string ...
-</code></pre></div>
-<p>This appears to be fixed in version 0.148.</p>
-</div>
-<p>If this occurs on every prompt, upgrade your codex to the latest version:</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>npm<span class="w"> </span>install<span class="w"> </span>-g<span class="w"> </span>@openai/codex
-codex<span class="w"> </span>--version
-</code></pre></div>
-<p>Restart Codex after changing the CLI version. If rolling back is not possible,
-use <code>gpt-5.5-aiml</code> in the top-level <code>model</code> setting and in any profile that you
-use in <code>~/.codex/config.toml</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"gpt-5.5-aiml"</span>
-</code></pre></div>
 <h3 id="troubleshooting">Troubleshooting</h3>
 <table>
 <thead>
@@ -2140,8 +2112,8 @@ use in <code>~/.codex/config.toml</code>:</p>
 </tr>
 <tr>
 <td><code>tools[0].description: empty string</code> appears on every prompt</td>
-<td>The CLI and <code>gpt-5.6-*</code> model are incompatible with this endpoint.</td>
-<td>Install <code>@openai/codex@0.146</code> or use <code>gpt-5.5-aiml</code>.</td>
+<td>Your Codex CLI version is out of date.</td>
+<td>Run <code>sudo npm install -g @openai/codex</code>, then restart Codex. If the error continues, check that your <code>config.toml</code> matches the <a href="https://aiml-apim-dev.azure-api.net/developer-docs/Coding%20Assistants/codex-cli-setup/">setup guide</a>.</td>
 </tr>
 <tr>
 <td>Codex cannot find <code>msal</code> at authentication time</td>
