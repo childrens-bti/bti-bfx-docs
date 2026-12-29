@@ -222,7 +222,8 @@ Once you have a license, open Copilot from Outlook in your web browser.
 ## Running Codex Locally
 
 The AI/ML team at Children's National maintains internal coding agents for our use. 
-Follow the guide at [Children's National Codex CLI setup guide](https://aiml-apim-dev.azure-api.net/developer-docs/code-assistants/codex-cli-setup/) for the supported-user requirements, Codex installation, the `cnh-token.py` authentication script, and the Azure/APIM configuration. 
+Follow the guide at [Children's National Codex CLI setup guide](https://aiml-apim-dev.azure-api.net/developer-docs/Coding%20Assistants/codex-cli-setup/) for the supported-user requirements, Codex installation, the `cnh-token.py` authentication script, and the Azure/APIM configuration. 
+To request access, see [AI/ML Requests](access.md#aiml-requests).
 
 ### Prerequisites
 
@@ -238,6 +239,21 @@ brew install node
 brew install nvm
 npm install -g @openai/codex@0.146.0
 ```
+
+### Open the ChatGPT App
+
+Once Codex is installed, you can open the ChatGPT desktop app from your terminal:
+
+```bash
+codex app
+```
+
+If the app is not installed yet, this command opens its installer.
+To open the app in a specific project, add the path: `codex app /path/to/your/project`.
+
+!!! danger "Check how you are signed in before entering PHI"
+    The app follows the same rule as the rest of Codex: it is only HIPAA-compliant with your Children's National SSO login.
+    Do not enter PHI or germline variant data if the app is signed in with a personal ChatGPT account.
 
 ---
 

@@ -125,6 +125,17 @@ To use Claude through Databricks, see [Using Claude Through Databricks](coding-a
 
 ---
 
+## AI/ML Requests
+
+To request LLM API access or a coding assistant from the Children's National AI/ML team, use these forms:
+
+- [AI/ML request in Service Now](https://childrensnational.service-now.com/esc?id=sc_cat_item&sys_id=326e716e2b481fd0f05ef81dfe91bfbe){target="_blank" rel="noopener"}
+- [AI/ML LLM/API request form on Monday.com](https://forms.monday.com/forms/f5c829d1db4638803954d6dcb840a35f?r=use1){target="_blank" rel="noopener"}, which asks for your use case, how you will access the API, and who will use it
+
+To set up Codex once you have access, see [Running Codex Locally](coding-agents.md#running-codex-locally).
+
+---
+
 ## CAVATICA
 
 If you do not already have an account, you can generate one using your eCommons ID [here](https://cavatica.sbgenomics.com/). 

@@ -28,7 +28,7 @@ This site documents how to work with the Core, along with the practices and infr
 [Meet the Core team](https://rokitalab.com/core/){ target="_blank" rel="noopener" }.
 
 <div class="paths" markdown>
-<section class="path path--pi" markdown>
+<div class="path path--pi" markdown>
 
 ## PIs and collaborators { .path__title }
 
@@ -40,8 +40,8 @@ How to start a project with the Core, what we offer, and how we share credit.
 - [**Authorship guidelines** <span>How we handle credit and review</span>](pi-authorship-guidelines.md)
 - [**Data deposition** <span>Submitting data to SRA, GEO, and dbGaP</span>](pi-data-deposition.md)
 
-</section>
-<section class="path path--staff" markdown>
+</div>
+<div class="path path--staff" markdown>
 
 ## Lab and Core staff { .path__title }
 
@@ -53,7 +53,7 @@ Onboarding, tool access, compute, and how we write and review code.
 - [**Team and project management** <span>How we plan and track work</span>](project-mgmt.md)
 - [**Resources** <span>Background reading and how to update these docs</span>](literature.md)
 
-</section>
+</div>
 </div>
 
 To report a problem with these docs, [file an issue](https://github.com/childrens-bti/bti-bfx-docs/issues).
