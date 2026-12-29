@@ -1,0 +1,785 @@
+/*
+  Children's National Hospital brand colors (from brand guidelines):
+  primary slate #415569 (PMS 7545), accent orange #e67200 (PMS 152).
+
+  mkdocs.yml sets theme.palette.primary/accent to "custom" (rather
+  than a built-in Material color name) specifically so these rules
+  are the only ones targeting [data-md-color-primary="custom"] /
+  [data-md-color-accent="custom"] - Material's own generated
+  palette.css defines same-specificity rules for every real color
+  name (e.g. [data-md-color-primary=deep-purple]), which silently
+  overrode a same-specificity override keyed to a real color name.
+*/
+[data-md-color-primary="custom"] {
+  --md-primary-fg-color: #415569;
+  --md-primary-fg-color--light: #84919e;
+  --md-primary-fg-color--dark: #2e3c4a;
+  --md-primary-bg-color: #ffffff;
+  --md-primary-bg-color--light: #ffffffb3;
+}
+
+[data-md-color-accent="custom"] {
+  --md-accent-fg-color: #e67200;
+  --md-accent-fg-color--transparent: #e672001a;
+  --md-accent-bg-color: #ffffff;
+  --md-accent-bg-color--light: #ffffffb3;
+}
+
+/*
+  Links default to the primary slate, which is nearly invisible on the
+  dark (slate) background. Use a lighter slate in dark mode only, so
+  links stay on-brand but readable (~9:1 contrast). Hover still goes
+  to the accent orange.
+*/
+[data-md-color-scheme="slate"][data-md-color-primary="custom"] {
+  --md-typeset-a-color: #9db4cc;
+}
+
+/*
+  Header and home page banner share one soft surface color per mode, so
+  light mode stays light and dark mode stays dark, with no heavy slate
+  blocks against a white page. Brand color comes from the logos, text,
+  and section stripes instead.
+*/
+:root {
+  --brand-surface: #e6ecf3;
+  --panel: #f4f7fa;
+  --rule: #e6ebf1;
+  --brand-on-surface: #2e3c4a;
+  --inline-code: #415569;
+  --inline-code-bg: #e9eef4;
+}
+
+[data-md-color-scheme="slate"] {
+  --brand-surface: #2a3b4e;
+  --panel: #203040;
+  --rule: #2d3f51;
+  --brand-on-surface: #f2f3f5;
+  --inline-code: #b9cbde;
+  --inline-code-bg: #2a3b4e;
+}
+
+.md-header {
+  background: var(--brand-surface);
+  color: var(--brand-on-surface);
+}
+
+/*
+  Inline code (single backtick) blends into prose with the theme's plain
+  gray. Use the brand slate on a pale slate background instead: orange
+  means hover or emphasis, and purple and green mark the audience
+  sections. Links are slate too, but underlined and with no background.
+  Each mode has its own shade, to keep text contrast above 4.5:1.
+*/
+.md-typeset code {
+  color: var(--inline-code);
+  background-color: var(--inline-code-bg);
+}
+
+/*
+  Material's default code blocks are square-cornered and flush with
+  the page, with no visual separation from surrounding text. Round
+  them, add a subtle shadow/border so they read as distinct blocks,
+  and reset the inline-code teal tint above - block code keeps its
+  normal Pygments syntax highlighting instead.
+*/
+.md-typeset pre > code {
+  color: var(--md-code-fg-color);
+  background-color: var(--md-code-bg-color);
+  border-radius: 0.5rem;
+  box-shadow: 0 0 0 0.05rem var(--md-default-fg-color--lightest);
+}
+
+.md-typeset .highlighttable > tbody > tr > .code > div > pre > code {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+/*
+  Screenshots dropped into docs via plain ![]() markdown otherwise sit
+  flush against the page with hard square corners. Give them the same
+  rounded/bordered treatment as code blocks so they read as framed
+  figures instead of raw pasted images.
+*/
+.md-typeset img {
+  border-radius: 0.5rem;
+  box-shadow: 0 0 0 0.05rem var(--md-default-fg-color--lightest);
+}
+
+.md-typeset a.md-author img {
+  box-shadow: none;
+}
+
+/*
+  Wide tables (e.g. GitHub Tokens) otherwise overflow the page with no
+  scroll container at all - Material's JS enhancement that normally
+  wraps tables in a scrollable div (.md-typeset__scrollwrap) does not
+  fire here (verified: absent even from the post-JS DOM), so make the
+  table itself the scroll container instead of relying on it. The
+  local-attached gradients hide the "scroll shadow"
+  once you've scrolled to that edge; the scroll-attached gradients
+  paint the shadow itself.
+*/
+.md-typeset table:not([class]) {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+  border-radius: 0.5rem;
+  scrollbar-color: var(--md-accent-fg-color) transparent;
+  background:
+    linear-gradient(to right, var(--md-default-bg-color) 30%, transparent) left / 3rem 100% local no-repeat,
+    linear-gradient(to left, var(--md-default-bg-color) 30%, transparent) right / 3rem 100% local no-repeat,
+    linear-gradient(to right, var(--rule), transparent) left / 0.6rem 100% scroll no-repeat,
+    linear-gradient(to left, var(--rule), transparent) right / 0.6rem 100% scroll no-repeat;
+  background-color: var(--md-default-bg-color);
+}
+
+.md-typeset table:not([class]) th {
+  background-color: color-mix(in srgb, var(--md-primary-fg-color) 12%, var(--md-default-bg-color));
+}
+
+/*
+  Material sets h3 to font-weight:400 (same as body text) while h4 is
+  bold - so a bigger heading reads lighter than a smaller one below
+  it, and h2/h3 barely stand out from surrounding prose. Bold the
+  section-level headings (h1 already stands out via size+color; h4/h5
+  already have their own distinct treatment).
+*/
+.md-typeset h2,
+.md-typeset h3 {
+  font-weight: 700;
+}
+
+/*
+  The header title inherits plain body-text weight at a small size, so
+  it reads as a label rather than a site wordmark. Give it more weight
+  and tighter letter-spacing instead of a different font, so it feels
+  intentional without looking inconsistent with the rest of the header.
+*/
+.md-header__title {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/*
+  Material dims nav-item icons to opacity:.5 of the link's text color,
+  which reads as too faint in both palettes. The icon's color already
+  tracks the scheme (dark text in light mode, light text in dark
+  mode), so a flat opacity bump makes it read darker in light mode and
+  lighter in dark mode without needing separate per-scheme rules.
+*/
+.md-nav__link svg {
+  opacity: 0.75;
+}
+
+/*
+  Highlights the restrictions (bold text) in the coding-agents data
+  table, e.g. "only with Children's National SSO login" and "No". Uses the brand accent
+  orange so the warnings stand out; bold keeps them from being mistaken
+  for links. Light mode needs the darker orange of the warning titles to
+  be readable on white.
+*/
+.md-typeset .ai-data-rules strong {
+  color: #a84f00;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .ai-data-rules strong {
+  color: var(--md-accent-fg-color);
+}
+
+/*
+  Audience path colors, shared by the home page directory, the sidebar
+  section stripes, and the "Coming soon" pill. They follow the Core
+  logo: purple from its top row of tiles (PIs) and green from its bottom
+  row (staff). Neither has another job on the site; orange already means
+  hover or emphasis. Dark mode uses lighter shades and
+  leaves the boxes unfilled.
+*/
+:root {
+  --path-pi: #784d96;
+  --path-staff: #008778;
+  --path-pi-tint: #faf7fc;
+  --path-pi-hover: #ede3f3;
+  --path-staff-tint: #f4faf9;
+  --path-staff-hover: #dbeeeb;
+  --panel-pi-hover: #dfcdea;
+  --panel-staff-hover: #bcdfd8;
+  --path-muted: #5a6672;
+}
+
+[data-md-color-scheme="slate"] {
+  --path-pi: #b08fcb;
+  --path-staff: #3db3a3;
+  --path-pi-tint: transparent;
+  --path-pi-hover: #3d3158;
+  --path-staff-tint: transparent;
+  --path-staff-hover: #17494a;
+  --panel-pi-hover: var(--path-pi-hover);
+  --panel-staff-hover: var(--path-staff-hover);
+  --path-muted: #bcc7d2;
+}
+
+/*
+  Small pill for upcoming features (e.g. "Coming soon" on Working with
+  the Core), so the note reads as a status label rather than blending
+  into the surrounding sentence. Uses the PI path color, since it marks
+  PI-facing features.
+*/
+.md-typeset .coming-soon {
+  display: inline-block;
+  padding: 0 0.5em;
+  margin-right: 0.25em;
+  border-radius: 1em;
+  font-size: 0.85em;
+  color: #ffffff;
+  background-color: #784d96;
+}
+
+/*
+  Sidebar. Each section heading starts with a tile in its audience color
+  (see above), and its pages hang off a thin line below the tile. The
+  current page is marked by a thicker piece of that line. The PI section
+  is matched by the pi- prefix of its page names rather than its
+  position, so reordering the nav does not change its color. Links fill
+  with their audience color on hover, like the home page boxes but a
+  shade stronger in light mode, since the sidebar is tinted; the "On
+  this page" list takes the color of the section being read.
+  Desktop only: small screens use the theme's own slide-out menu.
+*/
+.md-nav--primary > .md-nav__list > .md-nav__item--section {
+  --section-color: var(--path-staff);
+  --section-hover: var(--panel-staff-hover);
+}
+
+.md-nav--primary > .md-nav__list > .md-nav__item--section:has(a[href^="pi-"], a[href*="/pi-"]) {
+  --section-color: var(--path-pi);
+  --section-hover: var(--panel-pi-hover);
+}
+
+.md-nav--secondary {
+  --section-hover: var(--panel-staff-hover);
+}
+
+body:has(.md-nav--primary .md-nav__item--active.md-nav__item--section a:is([href^="pi-"], [href*="/pi-"])) .md-nav--secondary {
+  --section-hover: var(--panel-pi-hover);
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-nav--primary > .md-nav__list > .md-nav__item--section {
+    margin: 1.4rem 0 0 1rem;
+  }
+
+  .md-nav--primary > .md-nav__list > .md-nav__item--section > .md-nav__link {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0 0 0.35rem;
+    padding: 0;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .md-nav--primary > .md-nav__list > .md-nav__item--section > .md-nav__link::before {
+    content: "";
+    flex: none;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 0.1rem;
+    background-color: var(--section-color);
+  }
+
+  .md-nav--primary > .md-nav__list > .md-nav__item--section > .md-nav > .md-nav__list {
+    margin-left: 0.25rem;
+    padding: 0;
+    border-left: 0.05rem solid var(--rule);
+  }
+
+  .md-nav--primary > .md-nav__list > .md-nav__item--section > .md-nav > .md-nav__list > .md-nav__item {
+    padding: 0;
+  }
+
+  .md-nav--primary > .md-nav__list > .md-nav__item--section > .md-nav > .md-nav__list > .md-nav__item > .md-nav__link {
+    margin: 0 0 0 -0.05rem;
+    padding: 0.3rem 0.4rem 0.3rem 0.85rem;
+    border-left: 0.15rem solid transparent;
+    border-radius: 0.4rem;
+    background: none;
+    background-clip: padding-box;
+    color: var(--path-muted);
+  }
+
+  .md-nav--primary > .md-nav__list > .md-nav__item--section > .md-nav > .md-nav__list > .md-nav__item > a.md-nav__link:is(:hover, :focus-visible) {
+    background-color: var(--section-hover);
+    color: var(--brand-on-surface);
+  }
+
+  .md-nav--primary > .md-nav__list > .md-nav__item--section > .md-nav > .md-nav__list > .md-nav__item--active > .md-nav__link {
+    border-left-color: var(--section-color);
+    border-radius: 0 0.4rem 0.4rem 0;
+    font-weight: 700;
+    color: var(--brand-on-surface);
+  }
+
+  .md-sidebar--primary .md-nav--primary > .md-nav__list > .md-nav__item:first-child > a.md-nav__link:is(:hover, :focus-visible) {
+    background-color: var(--brand-surface);
+    color: var(--brand-on-surface);
+  }
+
+  .md-sidebar--secondary .md-nav--secondary a.md-nav__link[href]:is(:hover, :focus-visible) {
+    background-color: var(--section-hover);
+    color: var(--brand-on-surface);
+  }
+}
+
+/*
+  In dark mode the sidebar section headings, the sidebar Home link, and
+  the home page path titles render the same mid-gray as the text around
+  them, so they do not read as headings. Make them near-white (and the
+  Home icon fully opaque, overriding the dimmed nav icons above).
+*/
+[data-md-color-scheme="slate"] .md-nav--primary > .md-nav__list > .md-nav__item--section > .md-nav__link,
+[data-md-color-scheme="slate"] .md-nav--primary > .md-nav__list > .md-nav__item:first-child > .md-nav__link,
+[data-md-color-scheme="slate"] .md-typeset .path li strong {
+  color: #f2f3f5;
+}
+
+[data-md-color-scheme="slate"] .md-nav--primary > .md-nav__list > .md-nav__item:first-child > .md-nav__link svg {
+  opacity: 1;
+}
+
+/*
+  Dark mode uses a softer version of the navy on the Core's request
+  forms page, so moving between the two still feels like one site
+  without this one being near black.
+*/
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: #182532;
+  --md-code-bg-color: #223243;
+}
+
+/*
+  Rokita Lab and Core marks (header, mobile drawer, home page). Both
+  images have transparent backgrounds. The image rule near the top of
+  this file adds a frame to screenshots; logos opt out of it.
+*/
+.brand-marks {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.md-logo .brand-mark,
+.md-header .brand-mark,
+.md-typeset .brand-mark {
+  display: block;
+  width: auto;
+  height: 1.3rem;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.md-logo .brand-mark--core {
+  height: 1rem;
+}
+
+/* The lab logo has separate files for light and dark backgrounds. */
+[data-md-color-scheme="default"] .brand-mark.brand-on-dark,
+[data-md-color-scheme="slate"] .brand-mark.brand-on-light {
+  display: none;
+}
+
+/*
+  Home page opening: both marks with their names directly on the page,
+  with no box around them.
+*/
+.md-typeset .home-hero {
+  margin-bottom: 1.25rem;
+  color: var(--brand-on-surface);
+}
+
+.home-hero__brands {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
+}
+
+.md-header .home-hero__brand,
+.md-typeset .home-hero__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--brand-on-surface);
+  text-decoration: none;
+}
+
+
+.home-hero__brand:is(:hover, :focus-visible) .home-hero__name {
+  text-decoration: underline;
+}
+
+/*
+  "Rokita Lab" is part of the logo image, so text-decoration cannot
+  underline it. Draw a matching line instead; the percentages are where
+  the words start, end, and sit within rokita-lab-horizontal.svg.
+*/
+.home-hero__wordmark {
+  position: relative;
+}
+
+.home-hero__wordmark::after {
+  content: "";
+  position: absolute;
+  top: 72%;
+  right: 1.4%;
+  left: 33.2%;
+  height: 0.09rem;
+  background-color: currentcolor;
+  opacity: 0;
+}
+
+.home-hero__brand:is(:hover, :focus-visible) .home-hero__wordmark::after {
+  opacity: 1;
+}
+
+.md-typeset .home-hero .brand-mark--lab {
+  height: 2.6rem;
+}
+
+.md-typeset .home-hero .brand-mark--core {
+  height: 2rem;
+}
+
+/*
+  Letter spacing follows the Core's logo file. The weights are
+  heavier than the file's, to balance the lab wordmark beside it. The
+  semi-bold (600) is loaded in overrides/main.html.
+*/
+.home-hero__name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+}
+
+.home-hero__name small {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+}
+
+.md-typeset .home-hero h1 {
+  margin: 2rem 0 0;
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--brand-on-surface);
+}
+
+/*
+  Home page directory: two rounded boxes, one per audience, outlined in
+  purple for PIs and green for staff after the two rows of the Core logo. Each
+  starts with its row of tiles from the logo. Rows have no lines; every
+  entry is a full-width link that lights up on hover or keyboard focus.
+*/
+.md-typeset .paths {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+/* The boxes share rows, so their lists start at the same height. */
+.md-typeset .path {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  padding: 1.4rem 0.8rem 0.9rem;
+  border: 0.075rem solid var(--path-color);
+  border-radius: 1rem;
+  background: var(--path-tint);
+}
+
+.md-typeset .path .path__title {
+  color: var(--path-color);
+}
+
+.md-typeset .path--pi {
+  --path-color: var(--path-pi);
+  --path-tint: var(--path-pi-tint);
+  --path-hover: var(--path-pi-hover);
+  --path-tiles: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 28'%3E%3Crect x='0' width='28' height='28' rx='4' fill='%23ffb500'/%3E%3Crect x='36' width='28' height='28' rx='4' fill='%23e67200'/%3E%3Crect x='72' width='28' height='28' rx='4' fill='%23784d96'/%3E%3C/svg%3E");
+}
+
+.md-typeset .path--staff {
+  --path-color: var(--path-staff);
+  --path-tint: var(--path-staff-tint);
+  --path-hover: var(--path-staff-hover);
+  --path-tiles: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 28'%3E%3Crect x='0' width='28' height='28' rx='4' fill='%230077cd'/%3E%3Crect x='36' width='28' height='28' rx='4' fill='%23008fad'/%3E%3Crect x='72' width='28' height='28' rx='4' fill='%23008778'/%3E%3C/svg%3E");
+}
+
+.md-typeset .path::before {
+  content: "";
+  display: block;
+  width: 3.6rem;
+  margin-left: 0.7rem;
+  aspect-ratio: 100 / 28;
+  background: var(--path-tiles) no-repeat;
+}
+
+.md-typeset .path__title {
+  margin: 0.9rem 0.7rem 0.4rem;
+  font-size: 1.25rem;
+}
+
+.md-typeset .path > p {
+  margin: 0 0.7rem 0.7rem;
+  color: var(--path-muted);
+}
+
+.md-typeset .path ul {
+  margin: 0;
+  list-style: none;
+}
+
+.md-typeset .path ul li {
+  margin: 0;
+}
+
+.md-typeset .path li a {
+  display: block;
+  padding: 0.45rem 0.7rem;
+  border-radius: 0.6rem;
+  color: var(--md-default-fg-color);
+  text-decoration: none;
+  transition: background-color 125ms ease;
+}
+
+.md-typeset .path li a:is(:hover, :focus-visible) {
+  background: var(--path-hover);
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset .path li strong {
+  display: block;
+  font-weight: 700;
+}
+
+.md-typeset .path li span {
+  font-size: 0.7rem;
+  color: var(--path-muted);
+}
+
+/*
+  On the home page the header shows both logos in full, in place of the
+  small ones and the site title. Small screens have no room for that, so
+  there the logos open the page and the header keeps its title.
+*/
+.home-hero__brands--header,
+body:has(.home-hero) .md-header .md-logo {
+  display: none;
+}
+
+@media screen and (min-width: 76.25em) {
+  body:has(.home-hero) .home-hero__brands--header {
+    display: flex;
+    flex: none;
+    flex-wrap: nowrap;
+    gap: 1.6rem;
+    margin-left: 0.5rem;
+  }
+
+  .md-header .brand-mark--lab {
+    height: 1.7rem;
+  }
+
+  .md-header .brand-mark--core {
+    height: 1.35rem;
+  }
+
+  .md-header .home-hero__brand {
+    gap: 0.5rem;
+  }
+
+  .md-header .home-hero__name {
+    font-size: 0.8rem;
+    line-height: 1.15;
+  }
+
+  .md-header .home-hero__name small {
+    font-size: 0.5rem;
+  }
+
+  body:has(.home-hero) .md-header__title {
+    visibility: hidden;
+  }
+
+  .md-typeset .home-hero__brands {
+    display: none;
+  }
+
+  .md-typeset .home-hero h1 {
+    margin-top: 0;
+  }
+}
+
+/* GitHub repository link in the header: accent orange on hover. */
+.md-header .md-source {
+  transition: color 125ms ease;
+}
+
+.md-header .md-source:is(:hover, :focus-visible) {
+  color: var(--md-accent-fg-color);
+  opacity: 1;
+}
+
+/*
+  Panels. The sidebar is a tinted panel that runs from the header to the
+  footer and out to the left edge of the window, and a divider separates
+  the page from its table of contents. Desktop only: small screens show
+  one column.
+*/
+@media screen and (min-width: 76.25em) {
+  .md-main {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .md-main__inner {
+    position: relative;
+    z-index: 0;
+    flex-grow: 1;
+    width: 100%;
+    height: auto;
+    margin-top: 0;
+  }
+
+  .md-main__inner::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 calc(100% - 12.1rem) 0 calc(50% - 50vw);
+    background: var(--panel);
+  }
+
+  .md-content > .md-content__inner,
+  [dir="ltr"] .md-sidebar--primary:not([hidden]) ~ .md-content > .md-content__inner,
+  [dir="ltr"] .md-sidebar--secondary:not([hidden]) ~ .md-content > .md-content__inner {
+    margin-right: 1.8rem;
+    margin-left: 1.8rem;
+    padding-top: 1.4rem;
+  }
+
+  .md-sidebar--secondary:not([hidden]) ~ .md-content {
+    border-right: 0.05rem solid var(--rule);
+  }
+
+  .md-sidebar--secondary {
+    padding-top: 1.6rem;
+    padding-left: 0.6rem;
+  }
+}
+
+/* A divider opens each section; a --- before the heading would double it. */
+.md-content__inner > h2 {
+  margin-top: 2rem;
+  padding-top: 1.4rem;
+  border-top: 0.05rem solid var(--rule);
+}
+
+.md-typeset hr {
+  border-bottom-color: var(--rule);
+}
+
+.md-content__inner > hr:has(+ h2) {
+  display: none;
+}
+
+.md-content__inner > h1 + h2,
+.md-content__inner > h1 + hr + h2 {
+  margin-top: 0;
+}
+
+/*
+  Notes, warnings, and collapsible lists: no icons or boxes, just text
+  between dividers. Neighbors share a divider, so a run of them reads as
+  one list. Color is kept for the titles of warnings (orange) and hard
+  rules (red). The .md-content prefix outranks the theme's own rules.
+*/
+.md-content .md-typeset :is(.admonition, details) {
+  --title-color: var(--brand-on-surface);
+
+  margin: 1.4rem 0;
+  padding: 0;
+  border: solid var(--rule);
+  border-width: 0.05rem 0;
+  border-radius: 0;
+  background: none;
+  font-size: 0.7rem;
+}
+
+.md-content .md-typeset :is(.warning, .caution, .attention) {
+  --title-color: #a84f00;
+}
+
+.md-content .md-typeset :is(.danger, .error) {
+  --title-color: #c4002b;
+}
+
+[data-md-color-scheme="slate"] .md-content .md-typeset :is(.warning, .caution, .attention) {
+  --title-color: #ffa64d;
+}
+
+[data-md-color-scheme="slate"] .md-content .md-typeset :is(.danger, .error) {
+  --title-color: #ff8095;
+}
+
+.md-content .md-typeset :is(.admonition, details):has(+ :is(.admonition, details)) {
+  margin-bottom: 0;
+}
+
+.md-content .md-typeset :is(.admonition, details) + :is(.admonition, details) {
+  margin-top: 0;
+  border-top: 0;
+}
+
+/* The section divider already closes a list that ends a section. */
+.md-content .md-typeset :is(.admonition, details):has(+ h2, + hr + h2) {
+  border-bottom: 0;
+}
+
+.md-content .md-typeset :is(.admonition-title, summary)::before {
+  display: none;
+}
+
+.md-content .md-typeset :is(.admonition-title, summary) {
+  margin: 0;
+  padding: 0.75rem 0 0;
+  border-radius: 0;
+  color: var(--title-color);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.md-content .md-typeset :is(.admonition, details) > .admonition-title + * {
+  margin-top: 0.2rem;
+}
+
+.md-content .md-typeset :is(.admonition, details) > :last-child {
+  margin-bottom: 0.75rem;
+}
+
+.md-content .md-typeset details > :is(summary, .admonition-title) {
+  margin: 0;
+  padding: 0.6rem 2rem 0.6rem 0;
+}
+
+.md-content .md-typeset details > :is(summary, .admonition-title)::after {
+  top: 0.65rem;
+  color: var(--path-muted);
+}
+
+.md-content .md-typeset details > :is(summary, .admonition-title) + * {
+  margin-top: 0;
+}
