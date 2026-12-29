@@ -16,19 +16,61 @@ We operate two GitHub organizations, [the Rokita Lab](https://github.com/rokital
 
 ### Requesting access
 
-Please create a new `Access Request` [issue](https://github.com/childrens-bti/internal-ticket-tracker/issues) and obtain approval from Dr. Rokita.
-While on Children's National VPN, create an "Incident type" IS request in [Service Now](https://childrensnational.service-now.com/esc?id=ec_pro_dashboard) and request access to `smb://cnmc.org/cri/Lab/CancerImmunology-BTI`.
+The BTI Bioinformatics Core manages access to the L Drive.
+Requests will go through the Access Request form on our [request page][request-form]{target="_blank" rel="noopener"}.
+
+!!! note "The Access Request form is not available yet"
+    Until it is, contact Bailey Farrow to request access.
+
+Include the name of each share you need, since users are added to each share separately (see [Mapping the L Drive](#mapping-the-l-drive)).
+Bailey will also ask for your [CITI training certificates](cnh-onboarding.md#citi-certifications) before adding you.
 
 ### Mapping the L Drive
 
-To map the L drive on a macbook:
-- While on VPN, go to `Finder` → `Go` → `Connect to Server` and add the path: `smb://cnmc.org/cri/Lab/CancerImmunology-BTI`.
+Access is granted by share, so connect to the specific share you were added to:
+
+| Share | Permissions for PIs and their labs |
+|---|---|
+| `PI-Staging` | Read and write |
+| Your lab's share (e.g. `FonsecaLab`) | Read only |
+
+While on Children's National VPN, follow the steps for your computer. For a lab share, replace `FonsecaLab` with your lab's folder name.
+
+=== "Mac"
+
+    1. In Finder, go to **Go** → **Connect to Server**.
+    2. Enter the path for your share and click **Connect**:
+
+        ```text title="PI staging"
+        smb://cnmc.org/cri/Lab/CancerImmunology-BTI/PI-Staging
+        ```
+
+        ```text title="Lab share"
+        smb://cnmc.org/cri/Lab/CancerImmunology-BTI/FonsecaLab
+        ```
+
+=== "Windows"
+
+    1. In File Explorer, right-click **This PC** and select **Map network drive**.
+    2. Choose a drive letter, enter the path for your share in the **Folder** box, and click **Finish**:
+
+        ```text title="PI staging"
+        \\cnmc.org\cri\Lab\CancerImmunology-BTI\PI-Staging
+        ```
+
+        ```text title="Lab share"
+        \\cnmc.org\cri\Lab\CancerImmunology-BTI\FonsecaLab
+        ```
+
+BTI Bioinformatics Core staff can connect to the whole folder at `smb://cnmc.org/cri/Lab/CancerImmunology-BTI`.
 
 ### Instructions for depositing data into `CancerImmunology-BTI`
 
 !!! warning "Raw genomics data only"
     Use this ONLY for raw genomics data which will need to be processed by the BTI Bioinformatics Core and file manifests for those raw data.
     Please, no word docs, ppts, etc.
+
+PIs and their labs should add new data to `PI-Staging`, since lab shares are read only.
 
 1. Create one root folder per lab (eg: `FonsecaLab`)
 2. Within the root folder, create one folder per batch, named `YYYYMMDD-strategy` or `YYYYMMDD-project-identifier` (e.g. `20260115-wgs` or `SRR3016289`).
